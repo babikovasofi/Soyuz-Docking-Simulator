@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+*.transcribe.json
+.DS_Store
+__pycache__/
