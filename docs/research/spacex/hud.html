@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Читаем приборы · SoyuzDock</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:2vw;background:#091423;color:#f0f7ff;font:16px/1.45 system-ui}h1{font-size:clamp(23px,3vw,34px);margin:0}p{margin:6px 0 12px;color:#c0d3e8}button{background:#203c59;color:white;border:1px solid #6185a5;border-radius:8px;cursor:pointer;padding:7px;margin:2px;font:inherit}button.selected{background:#86f4dc;color:#08243a}#view{position:relative;aspect-ratio:16/9;background:#11263d;border-radius:12px;overflow:hidden}img{width:100%;display:block}#view button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:clamp(20px,3vw,32px);aspect-ratio:1;padding:0;font-size:clamp(11px,1.4vw,16px);border:1px solid #87ffe4;box-shadow:0 0 0 3px #00142388}article{padding:12px;background:#102840;margin:10px 0;border-radius:10px;min-height:110px}strong{color:#86f4dc}nav{margin:8px 0}#list button{font-size:14px}small{color:#b4c9df}
+</style>
+<h1>Как читать экран SpaceX</h1>
+<p>Выбери номер на снимке или название прибора внизу. Сравни два состояния одного симулятора.</p>
+<nav><button id="normal">Старт</button><button id="warning">После манёвра</button><button id="hide">Скрыть номера</button></nav>
+<div id="view"><img id="photo" alt="Экран симулятора SpaceX"></div>
+<article aria-live="polite"><strong id="label"></strong><p id="desc"></p></article>
+<div id="list"></div>
+<small>Снимки REA от 19.12.2026 · <a style="color:inherit" href="https://iss-sim.spacex.com/">Оригинал SpaceX</a>. Если локальных снимков нет, доступны текстовые пояснения и выбор своего кадра 16:9.</small>
+<input id="file" type="file" accept="image/*">
+<script>
+const $=id=>document.getElementById(id);
+const notes=[
+[680,393,'Прицел','Белая точка показывает направление взгляда. Если повернуть нос, прицел останется на месте, а станция сместится.'],
+[477,79,'Ромб','Маленький зелёный ромб отмечает цель. Большой контур помогает её найти. Бирюзовые шестиугольники уходят в глубину к порту.'],
+[321,373,'X · Y · Z','Три смещения в метрах. X вдоль оси подхода, Y вбок, Z по высоте. На старте 200, 12 и 30 м.'],
+[699,100,'Roll','Крен вокруг оси носа. Зелёный угол показывает наклон. Снизу показание команд вращения.'],
+[960,370,'Pitch','Тангаж, нос вверх или вниз. При предупреждении окрашены нижнее число и дуга, сам угол остаётся зелёным.'],
+[702,612,'Yaw','Рыскание, нос влево или вправо. После манёвра угол изменился даже без команды Yaw из-за исходного крена.'],
+[410,514,'Range','Дальность по прямой. При боковом смещении она больше продольного X. Вычисляется из всех трёх координат.'],
+[877,517,'Rate','Оценка изменения дальности. Минус означает сближение, плюс — удаление. Цвет определяется компонентами движения, поэтому возможна тревога даже при малом RATE.'],
+[1194,102,'Навигационный шар','Показывает ориентацию. Светлая и тёмная области, сетка и отметки поворачиваются относительно камеры. Удалённость от порта здесь не измеряется.'],
+[178,248,'Угловая шкала','Наклонный ряд со стрелками относится к Yaw, поперечный со скобками — к Pitch. Цифры через 4°, промежуточный значок через 2°.'],
+[180,437,'Перемещение','Острые стрелки сдвигают корабль. Плюс даёт импульс вперёд вдоль носа, минус — назад.'],
+[180,591,'Квадрат','Переключатель шага перемещения. Голубые треугольники обозначают малый шаг. В режиме LARGE они становятся оранжевыми, шаг возрастает в пять раз.'],
+[1096,438,'Вращение','Боковые кнопки меняют Yaw, верхняя и нижняя — Pitch. Две отдельные загнутые стрелки выше отвечают за Roll.'],
+[1098,590,'Круг','Переключатель шага вращения. Голубые точки обозначают малый шаг. Оранжевые в режиме LARGE означают удвоенную команду.'],
+[862,246,'Дуги','Выбери «После манёвра». Красная дуга справа относится к Pitch. Длина отражает накопленные команды, сторона — знак. Это не оставшийся угол.'],
+[269,49,'Меню','Слева направо — семь страниц подсказок, сброс положения и настроек точности, затем параметры Gravity и формы Земли.']
+];
+let active=0,warning=false;
+function select(i){
+ active=i;$('label').textContent=(i+1)+' · '+notes[i][2];$('desc').textContent=notes[i][3];
+ document.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('selected',+b.dataset.n===i));
+}
+notes.forEach(([x,y,name],i)=>{
+ for(const id of ['view','list']){
+ const b=document.createElement('button');b.dataset.n=i;b.textContent=(i+1)+(id==='view'?'':' '+name);b.title=name;b.onclick=()=>select(i);
+ if(id==='view'){b.style.left=x/12.8+'%';b.style.top=y/7.2+'%'}
+ $(id).append(b);
+ }
+});
+function show(w){
+ warning=w;$('photo').src='../../../.rea-local/spacex/hud'+(w?'red':'14')+'.png';
+ $('normal').classList.toggle('selected',!w);$('warning').classList.toggle('selected',w);
+ document.querySelector('[data-n="1"]').style.top=(w?135:79)/7.2+'%';
+ select(w?14:0);
+}
+$('photo').onerror=()=>{$('photo').hidden=true;$('photo').style.display='none';$('desc').textContent+=' Снимок не найден. Выбери свой файл ниже.'};
+$('photo').onload=()=>{$('photo').hidden=false;$('photo').style.display='block';select(active)};
+$('file').onchange=e=>{if(e.target.files[0])$('photo').src=URL.createObjectURL(e.target.files[0])};
+$('normal').onclick=()=>show(false);$('warning').onclick=()=>show(true);
+$('hide').onclick=()=>{const buttons=document.querySelectorAll('#view button');buttons.forEach(b=>b.hidden=!b.hidden);$('hide').textContent=buttons[0].hidden?'Показать номера':'Скрыть номера'};
+show(false);
+</script>
+</html>
