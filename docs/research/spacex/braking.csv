@@ -1,0 +1,5 @@
+actions_waits_ms,pitch_deg,pitch_display_deg_s,evidence_id
+"begin,10000,pitch-up,4800,pitch-down,1000",-18.6,0.0,ev_cbe0d25ceb745930314837ca6e4b64a52ce261875658241d30987d81c0b90ded
+"begin,10000,pitch-up,4800,pitch-down,5000",-18.6,0.0,ev_3ccbc9f769d70ad7045464d3f51af306fbdf36c7b976574d880d4990a8b100bc
+"begin,10000,toggle-rotation,800,pitch-up,4000,toggle-rotation,800,pitch-down,1000",-17.0,0.0,ev_aca2478bca0def0880c0964bdfb616d7931b7343be4c7dcf4b23f6790b54d482
+"begin,10000,toggle-rotation,800,pitch-up,4000,toggle-rotation,800,pitch-down,5000",-15.8,0.0,ev_9767ac1961de46e07c79f721f4f5991ab1d263f84e501a56e90c0ae2b7174da3

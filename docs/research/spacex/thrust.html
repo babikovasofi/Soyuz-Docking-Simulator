@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Торможение · SoyuzDock</title>
+<style>
+*{box-sizing:border-box}body{max-width:800px;margin:auto;padding:4vw;background:#091423;color:#f1f6ff;font:17px/1.5 system-ui}h1{line-height:1.15;font-size:clamp(26px,5vw,36px)}small,output{color:#7aecd2}p{color:#bed1e4}section{background:#11253c;border-radius:16px;padding:18px;margin:20px auto}
+label{display:block;margin:12px 0}input{width:100%;accent-color:#7aecd2}select,button{background:#23435f;border:0;border-radius:8px;padding:9px;color:white;font:inherit;cursor:pointer}button{margin:4px}svg{width:100%}output{font-variant-numeric:tabular-nums}strong{color:#ffc176}
+</style>
+<small>SOYUZDOCK　/　04</small>
+<h1>Когда подавать встречный импульс?</h1>
+<p>Корабль в покое. Цель в 1,2 м справа. На первой секунде включается двигатель, через две секунды он выключается. Подбери момент начала торможения, чтобы остановиться у цели.</p>
+<section>
+<svg viewBox="0 0 640 100" aria-label="Положение корабля относительно цели">
+<path d="M20 60H620" stroke="#7092b8"/><path d="M172 48V72" stroke="white"/><path d="M388 30V85" stroke="#ffc176" stroke-dasharray="4 4"/>
+<g fill="#e1edff" font-size="18"><text x="146" y="24">Старт</text><text x="348" y="24">Цель 1,2 м</text></g>
+<circle id="ship" cy="60" r="13" fill="#7aecd2"/>
+</svg>
+<strong id="phase"></strong>
+<p>Положение <output id="pos"></output> · Скорость <output id="vel"></output> · Ускорение <output id="acc"></output></p>
+<label>Момент полёта <output id="clock"></output><input id="time" type="range" min="0" max="14" step=".1" value="7"></label>
+<button id="first">Конец разгона</button><button id="brake">Начало торможения</button><button id="end">Итог</button>
+</section>
+<label>Начать торможение на отметке <output id="when"></output><input id="start" type="range" min="3" max="11" step=".5" value="8"></label>
+<label>Длительность торможения <select id="duration"><option value="0">0 с</option><option value="1">1 с</option><option value="2" selected>2 с</option><option value="3">3 с</option></select></label>
+<p>Учебная модель. Масса 1000 кг, тяга 100 Н, движение вдоль одной оси. Точка показывает центр корабля. Цель служит отметкой на шкале. Орбитальные эффекты и столкновения отключены. Параметры условные.</p>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){
+ const t=+el('time').value,b=+el('start').value,d=+el('duration').value;
+ let x=0,v=0,a=0;
+ for(const [begin,len,power] of [[1,2,.1],[b,d,-.1]]){
+  const u=Math.max(0,Math.min(t-begin,len));
+  v+=power*u;x+=power*u*(t-begin-u/2);
+  if(t>=begin&&t<begin+len)a=power;
+ }
+ const fmt=n=>(Math.abs(n)<1e-8?0:n).toFixed(2).replace('.',',');
+ el('ship').setAttribute('cx',172+180*x);
+ el('clock').value=t+' с';el('when').value=b+' с';
+ el('pos').value=fmt(x)+' м';el('vel').value=fmt(v)+' м/с';el('acc').value=fmt(a)+' м/с²';
+ el('phase').textContent=a>0?'Разгон':a<0?(v>0?'Торможение':'Тяга в обратную сторону'):Math.abs(v)>1e-8?'Полёт по инерции':Math.abs(x-1.2)<1e-8?'Остановка у цели':'Покой';
+}
+for(const id of ['time','start','duration'])el(id).oninput=draw;
+for(const [id,t] of [['first',3],['brake',null],['end',14]])el(id).onclick=()=>{el('time').value=t??el('start').value;draw()};
+draw();
+</script>
+</html>
