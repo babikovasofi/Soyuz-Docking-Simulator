@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Камера и порт · SoyuzDock</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:4vw;background:#091322;color:#edf5ff;font:17px/1.5 system-ui}h1{font-size:clamp(26px,4vw,40px);margin:6px 0}p{color:#b4c9df}small,output{color:#70e1d1}section{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{background:#101f33;border:1px solid #28415b;border-radius:16px;padding:16px}svg{display:block;width:100%;margin:12px auto}label{display:block;margin:14px 0}input{width:100%;accent-color:#70e1d1}button{background:#254360;color:white;border:0;padding:12px 16px;border-radius:10px;font:inherit;cursor:pointer;margin:4px}button:hover{background:#35628c}output{font-variant-numeric:tabular-nums} @media(max-width:620px){section{grid-template-columns:1fr}svg{max-height:200px}}
+</style>
+<small>SOYUZDOCK　 /　 УРОК 02</small>
+<h1>Сдвиг или поворот?</h1>
+<p>Смести камеру вправо. Затем наведи её на порт. Ромб вернётся в центр, хотя камера останется в стороне.</p>
+<section>
+<article>Вид сверху
+<svg viewBox="0 0 360 245" aria-label="Камера, направление взгляда и порт">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#28415b"/></pattern></defs>
+<rect width="360" height="245" fill="url(#grid)"/>
+<path d="M180 30V210" stroke="#829ab4" stroke-dasharray="4 5"/>
+<g id="view"><path d="M0 0L-113 -204H113Z" fill="#56b5ff22"/><path d="M0 0V-211" stroke="#63b8ff" stroke-width="2"/><path d="M0 -11L-8 9L0 6L8 9Z" fill="white"/></g>
+<line id="ray" x1="180" y1="30" y2="210" stroke="#70e1d1" stroke-dasharray="5 4"/>
+<path d="M180 22l8 8-8 8-8-8Z" fill="#70e1d1"/>
+</svg>
+<output id="distance"></output>
+</article>
+<article>Что видит камера
+<svg viewBox="0 0 360 245" aria-label="Проекция цели и неподвижный прицел">
+<rect width="360" height="245" rx="8" fill="#06101b"/>
+<g stroke="#7091ae" fill="none"><circle cx="180" cy="122" r="52"/><path d="M110 122H167M193 122H250M180 52V109M180 135V192"/></g>
+<path id="target" d="M0 -10L10 0L0 10L-10 0Z" fill="none" stroke="#70e1d1" stroke-width="3"/>
+</svg>
+<output id="offset"></output>
+</article>
+</section>
+<label>Сдвиг вправо · <output id="meters"></output><input id="shift" type="range" min="-40" max="40" value="0"></label>
+<label>Поворот вправо · <output id="degrees"></output><input id="turn" type="range" min="-14" max="14" step="0.01" value="0"></label>
+<button id="move">Сдвинуть на 30 м вправо от оси</button><button id="aim">Навести на порт</button><button id="reset">Сбросить</button>
+<p>Учебный вид сверху. X = 200 м, высота совпадает с портом. Голубая линия показывает взгляд, пунктир к ромбу — направление на порт. Горизонтальный угол обзора здесь условный. Инерция и время отключены.</p>
+<script>
+const el=id=>document.getElementById(id), shift=el('shift'),turn=el('turn'),rad=Math.PI/180;
+function draw(){
+ const y=Number(shift.value), angle=Number(turn.value), x=180+.9*y;
+ const error=Math.atan2(-y,200)-angle*rad;
+ el('view').setAttribute('transform','translate('+x+' 210) rotate('+angle+')');
+ el('ray').setAttribute('x2',x);
+ el('target').setAttribute('transform','translate('+(180+180*Math.tan(error)*204/113)+' 122)');
+ el('distance').value='RANGE = '+Math.hypot(200,y).toFixed(2)+' м';
+ el('offset').value=Math.abs(error)<.0001?'Цель в центре':'Цель '+(error<0?'левее':'правее')+' на '+Math.abs(error/rad).toFixed(2)+'°';
+ el('meters').value=y+' м';el('degrees').value=angle+'°';
+}
+shift.oninput=turn.oninput=draw;
+el('move').onclick=()=>{shift.value=30;turn.value=0;draw()};
+el('aim').onclick=()=>{turn.value=Math.atan2(-shift.value,200)/rad;draw()};
+el('reset').onclick=()=>{shift.value=turn.value=0;draw()};
+draw();
+</script>
+</html>
