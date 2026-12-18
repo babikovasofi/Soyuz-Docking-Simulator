@@ -4,3 +4,5 @@
 *.transcribe.json
 .DS_Store
 __pycache__/
+/tools/rea/node_modules/
+/.rea-local/

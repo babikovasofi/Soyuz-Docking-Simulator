@@ -1,0 +1,11 @@
+{
+  "name": "soyuz-rea",
+  "private": true,
+  "scripts": {
+    "rea": "rea"
+  },
+  "dependencies": {
+    "node": "24.24.0",
+    "rea-agents": "7.2.0"
+  }
+}
