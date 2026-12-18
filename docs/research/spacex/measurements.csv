@@ -1,0 +1,9 @@
+actions_waits_ms,X_m,Y_m,Z_m,pitch_deg,pitch_rate_deg_s,roll_deg,roll_rate_deg_s,yaw_deg,yaw_rate_deg_s,range_m,rate_m_s,evidence_id
+"begin,10000,pitch-up,8000",200.0,12.0,29.9,-17.8,-0.1,14.8,0.0,-9.4,0.0,202.6,-0.001,ev_5c3eef8002078767f858c48c29468ced85d4a58e7bef3b51647f94f5fbb7bdcf
+"begin,10000,translate-right,4000,translate-left,4000",200.0,12.2,30.0,-20.0,0.0,15.0,0.0,-10.0,0.0,202.6,-0.001,ev_cfb4a8b7fad8bed303e33bb3e36e83adfbb35fbbdf6bab448ed75de4f47479d1
+"begin,10000,translate-right,4000,translate-left,9000",200.0,12.2,30.0,-20.0,0.0,15.0,0.0,-10.0,0.0,202.6,-0.001,ev_3814a035f874146aa9be08379123fb3a97ceb9385280366741fa65759ca15279
+"begin,10000,translate-right,8000",200.0,12.5,30.1,-20.0,0.0,15.0,0.0,-10.0,0.0,202.7,0.007,ev_25e96f068d9c13cc6fe88910a3ec74942e66ad5179ad2582aba8b46d3330f6a2
+"begin,12000,translate-right,translate-right,translate-right,translate-right,translate-right,6000",200.1,13.7,30.4,-20.0,0.0,15.0,0.0,-10.0,0.0,202.9,0.040,ev_6ebd61dd6190dd2f5ae0083bcb2c2551cb7360caa0b6e03a2b2354b5e19f8413
+"begin,18000",200.0,12.0,29.9,-20.0,0.0,15.0,0.0,-10.0,0.0,202.6,-0.001,ev_6ac06a21b45da7a6f2944e2d60961256c4d6191cc33bcb4234d334d73ed26173
+"begin,6000,translate-right,3000",200.0,12.0,30.0,-20.0,0.0,15.0,0.0,-10.0,0.0,202.6,0.040,ev_adbe2846e255c274ab8c1054fc5452b9e339b0cffbeec19a60cdd0271079cdd0
+"begin,9000",200.0,12.0,30.0,-20.0,0.0,15.0,0.0,-10.0,0.0,202.6,0.056,ev_3a826aa3935b38812d09ca0a962d513ebf363c40990e06b2ad2226a15fd0b5e9
