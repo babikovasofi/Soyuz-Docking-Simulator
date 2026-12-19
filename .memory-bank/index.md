@@ -9,6 +9,7 @@
 | [tech.md](tech.md) | Стек, архитектура, команды |
 | [progress.md](progress.md) | Где мы сейчас, что дальше, блокеры |
 | [decisions.md](decisions.md) | Решения и их причины |
+| [Ручная стыковка «Союза»](../docs/research/soyuz/manual.md) | ВСК, ручки, мишень и отличия от SpaceX |
 | [SpaceX](../docs/research/spacex/README.md) | План реверса, опыты REA и разбор управления |
 | [SoyuzDock](../docs/research/SoyuzDock.md) | Архив исследования Crew Dragon, «Союза МС», механики стыковки и источников за 18 декабря 2026 года |
 
