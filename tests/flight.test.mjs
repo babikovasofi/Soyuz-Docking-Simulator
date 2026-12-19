@@ -1,5 +1,5 @@
 import {PerspectiveCamera,Vector3} from 'three'
-import {approachCue,bearing} from '../src/instruments.ts'
+import {approachTone,bearing} from '../src/instruments.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Flight,deflection} from '../src/flight.ts'
@@ -110,7 +110,7 @@ test('Проверяются скорость, снос, угол и попад�
   }
 })
 
-test('Полный заход со 150 м с ручными коррекциями и торможением по подсказке',()=>{
+test('Полный заход со 150 м с ручными коррекциями и торможением по цвету скорости',()=>{
   const f=new Flight()
   assert.equal(f.position.z,150)
   // Начальная ориентация YXZ. Гасим крен, затем тангаж и рыскание.
@@ -132,13 +132,13 @@ test('Полный заход со 150 м с ручными коррекциям
   f.rud.z=-1
   f.advance(45)
   f.rud.z=0
-  for(let i=0;i<240 && approachCue(f)[1]==='ok';i++) f.advance(.25)
-  assert.match(approachCue(f)[0],/Тормозите/)
+  for(let i=0;i<240 && approachTone(f)==='ok';i++) f.advance(.25)
+  assert.equal(approachTone(f),'warn')
   f.advance(1.5)
   f.rud.z=1
   f.advance(42)
   f.rud.z=0
-  assert.equal(approachCue(f)[1],'ok')
+  assert.equal(approachTone(f),'ok')
   f.advance(60)
   assert.equal(f.phase,'docked',f.stop)
 })
@@ -148,9 +148,9 @@ test('Оранжевое предупреждение предшествует �
   f.velocity.z=-.5
   f.position.z=7
   f.advance(.1)
-  assert.equal(approachCue(f)[1],'warn')
+  assert.equal(approachTone(f),'warn')
   f.advance(9)
-  assert.equal(approachCue(f)[1],'danger')
+  assert.equal(approachTone(f),'danger')
 })
 
 test('При поиске видна стрелка вниз и вправо, при наведении — точная проекция мишени',()=>{
@@ -191,7 +191,7 @@ test('Мягкое касание на 0,013 м/с ведёт к захвату 
   f.position.set(.01,-.01,.013)
   f.velocity.z=-.013
   f.advance(.5)
-  assert.equal(approachCue(f)[1],'ok')
+  assert.equal(approachTone(f),'ok')
   f.advance(.6)
   assert.equal(f.phase,'capture')
   f.advance(4)

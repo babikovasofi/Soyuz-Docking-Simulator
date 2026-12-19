@@ -6,16 +6,16 @@ const number=(n:number,digits:number)=> (Math.abs(n)<.5*10**-digits?0:n).toFixed
 type Tone='ok'|'motion'|'warn'|'danger'|'plain'
 
 // Запас на реакцию пилота и плавное нарастание встречной тяги.
-export function approachCue(f:Flight):[string,Tone]{
+export function approachTone(f:Flight):Tone{
   const d=f.tip.z, speed=-f.velocity.z
   const reserve=d-f.brakeDistance
-  if(speed>.15 && (reserve<0 || d<1)) return ['Опасная скорость: держите −','danger']
-  if(speed>.15 && reserve<Math.max(5,speed*2.7+.55)) return ['Тормозите кнопкой − до 0.12 м/с','warn']
-  if(speed<-.005) return ['Удаление: нажмите +','warn']
-  if(d<3 && speed>0 && speed<.06) return ['Медленное сближение: держи курс','ok']
-  if(speed>1.85) return ['Кнопкой − снизьте до 1.80 м/с','warn']
-  if(speed>=.06) return ['Сближение: отпустите тягу','ok']
-  return ['Для сближения удерживайте +','motion']
+  if(speed>.15 && (reserve<0 || d<1)) return 'danger'
+  if(speed>.15 && reserve<Math.max(5,speed*2.7+.55)) return 'warn'
+  if(speed<-.005) return 'warn'
+  if(d<3 && speed>0 && speed<.06) return 'ok'
+  if(speed>1.85) return 'warn'
+  if(speed>=.06) return 'ok'
+  return 'motion'
 }
 
 // Внутри поля показываем точную проекцию, за краем — направление поиска.
@@ -56,7 +56,7 @@ export function instruments(){
     next=now+250
     angles.setFromQuaternion(f.attitude,'YXZ')
     const p=f.position,v=f.velocity,w=f.angular
-    const [cue,tone]=approachCue(f)
+    const tone=approachTone(f)
     const d=Math.max(0,f.tip.z)
     const speed=-v.z
     show(el('distance'),number(d,d<10?2:1),d<.28?'ok':'plain')
@@ -74,30 +74,16 @@ export function instruments(){
       show(cells[i*2],number(offsets[i],i<2?2:1),aligned?'ok':near?'warn':'plain')
       show(cells[i*2+1],number(rates[i],i<2?3:1),still?'ok':fast?(near?'danger':'warn'):'motion')
     }
-    const guide=(s:string,t:Tone='plain')=>show(el('guidance'),s,t)
-    if(el('approach').classList.contains('entering')) return guide('Следите за мишенью МКС','ok')
-    if(f.phase!=='approach') return guide(f.message,f.phase==='failed'?'danger':'ok')
-    if(tone==='danger'||tone==='warn') return guide(cue,tone)
-    if(outside) return guide('')
-    const names=['X','Y','Тангаж','Рыскание','Крен']
-    const directions=[['←','→'],['↓','↑'],['↓','↑'],['←','→'],['↶','↷']]
+    if(outside || f.phase!=='approach' || tone==='danger' || tone==='warn' || el('approach').classList.contains('entering')) return
     for(const i of [2,3,4,0,1]){
       const error=offsets[i]
       if(i<2 && Math.abs(rates[i])>.0005){
         const stopping=rates[i]**2/.08+Math.abs(rates[i])*.35
-        const counter=i===0?(rates[i]>0?'A':'D'):(rates[i]>0?'S':'W')
-        if(error*rates[i]>0 || Math.abs(error)<=stopping+.05) return guide(`Гасите дрейф ${names[i]}: ${counter}`,'warn')
+        if(error*rates[i]>0 || Math.abs(error)<=stopping+.05) return
       }
       if(Math.abs(error)<=limits[i]) continue
       cells[i*2].closest('tr')!.classList.add('correct')
-      const side=i<2?'Левая':'Правая'
-      const direction=directions[i][error>0?0:1]
-      if(i===4) return guide(`Крен к 0°: кнопка ${direction}`)
-      return guide(`${names[i]} к 0: ${side} ручка ${direction}`)
+      return
     }
-    if(d>60 && speed<1.78) return guide('Держите + до 1.80 м/с','motion')
-    if(d>10 && speed<.35) return guide('Держите + до 0.50 м/с','motion')
-    if(speed>=.06 && speed<=.15 && d<3) return guide('Контакт: 0.06–0.15 м/с','ok')
-    guide(cue,tone)
   }
 }
