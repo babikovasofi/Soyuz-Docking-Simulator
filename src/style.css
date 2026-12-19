@@ -68,25 +68,27 @@ button:focus-visible{outline:2px solid #134f8a;outline-offset:3px}
   #learn:hover svg{transform:scale(1.12)}
 }
 @media(prefers-reduced-motion:reduce){button,button svg{transition:none}}
+/* Меню в том же стекле, что и главная кнопка «Начать стыковку». */
 dialog{
-  width:min(880px,94vw);max-width:94vw;max-height:92dvh;margin:auto;padding:0;border:1px solid #a9ddd885;
-  border-radius:clamp(18px,2.4vw,28px);overflow:hidden;color:#eafcf7;
-  background:
-    linear-gradient(154deg,#e1ffff20,transparent 32%),
-    radial-gradient(ellipse at 50% 0%,#1a4a55,transparent 72%),
-    linear-gradient(#0d252f,#081820);
-  box-shadow:inset 0 1px 2px #cfffff80,0 0 0 3px #0e282c,0 18px 50px #001018cc;
+  --pad:clamp(18px,3vw,32px);
+  width:min(760px,94vw);max-width:94vw;max-height:92dvh;margin:auto;padding:0;
+  border:1px solid #ffffffef;border-radius:clamp(26px,3vw,38px);overflow:hidden;color:#04192b;
+  background:linear-gradient(165deg,#ffffffdb 0%,#cfe8ffba 52%,#ffffffcc 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:inset 0 2px 3px #fff,inset 0 -3px 8px #456c9980,inset 4px 0 8px #ffffffd9,
+    0 0 0 1px #234d7766,0 12px 34px #0a2038a6;
 }
-dialog[data-panel=options]{width:min(440px,92vw)}
-dialog::backdrop{background:#02090e99;backdrop-filter:blur(8px)}
-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(8px,1.5dvh,16px) clamp(14px,2vw,24px) 0}
-dialog h2{margin:0;font:600 clamp(15px,2.2dvh,21px) Arial,sans-serif;letter-spacing:.01em}
+dialog[data-panel=options]{width:min(460px,92vw)}
+dialog::backdrop{background:#06111c8c;backdrop-filter:blur(12px)}
+dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(14px,2.2dvh,20px) var(--pad) 0}
+dialog h2{margin:0;font:700 clamp(16px,2.4dvh,23px) Arial,sans-serif;letter-spacing:.01em;color:#04192b}
 #back{
-  width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font-size:22px;line-height:1;
-  background:#ffffff12;border:1px solid #a9ddd866;color:#eafcf7;box-shadow:inset 0 1px 2px #ffffff50;
+  width:38px;min-height:38px;height:38px;padding:0;border-radius:50%;font-size:23px;line-height:1;color:#04192b;
+  background:linear-gradient(165deg,#ffffffd6,#c1e3ff70 65%,#ffffffb8);border:1px solid #ffffffee;
+  box-shadow:inset 0 1px 2px #fff,inset 0 -2px 4px #456c9960,0 0 0 1px #234d7752,0 3px 7px #16375645;
 }
-#back:hover{background:#ffffff26}
-#options:not([hidden]){padding:clamp(12px,2dvh,22px) clamp(16px,2vw,26px) clamp(16px,2.4dvh,26px);display:flex;align-items:center;gap:10px}
+#back:hover{background:linear-gradient(165deg,#fff,#d6eeffd1)}
+#options:not([hidden]){padding:clamp(14px,2.4dvh,22px) var(--pad) clamp(16px,2.6dvh,24px);display:flex;align-items:center;gap:10px;font-weight:600}
 #options[hidden]{display:none}
 
 aside{display:none}
@@ -125,7 +127,7 @@ main:before{content:"";position:absolute;inset:0 0 42%;background:url(/stars.png
   transition:scale .16s,box-shadow .16s;
 }
 .holding .trail{opacity:0}
-#motion{accent-color:#7fe7d2;width:17px;height:17px}
+#motion{accent-color:#123652;width:18px;height:18px}
 @media(max-height:500px){
   .tools{gap:2px;top:4px}
   .trail{margin:0 1.5em}
