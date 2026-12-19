@@ -106,18 +106,49 @@ export async function loadStation(){
     rim.append(screw)
   }
   const screen=document.querySelector<HTMLElement>('#approach')!
-  const play=await makeIntro(scene,canvas,draw,camera).catch(error=>{
+  const cinema=await makeIntro(scene,canvas,draw,camera).catch(error=>{
     console.warn('Пролёт недоступен',error)
   })
-  const reset=pilot(camera,draw)
-  return (motion:boolean)=>{
-    function ready(reveal=false){
-      if(screen.hidden) return
-      screen.classList.remove('waiting')
-      document.querySelector<HTMLButtonElement>('#leave')!.focus()
-      reset(reveal)
+  const outcome=document.querySelector<HTMLElement>('#outcome')!
+  const retry=document.querySelector<HTMLButtonElement>('#retry')!
+  let finishShot:(()=>void)|undefined
+  let motion=false
+  const reset=pilot(camera,draw,f=>{
+    screen.classList.add('waiting','ending')
+    document.querySelector('#status')!.textContent=''
+    document.querySelector('#reason')!.textContent=f.stop
+    document.querySelector('#advice')!.textContent=f.result
+    function show(){
+      outcome.hidden=false
+      if(motion) outcome.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:420})
+      retry.focus({preventScroll:true})
     }
-    if(motion && play) return play(ready)
+    if(cinema) finishShot=cinema.withdraw(f,motion,show)
+    else show()
+  })
+  function dismiss(){
+    finishShot?.()
+    finishShot=undefined
+    outcome.hidden=true
+    screen.classList.remove('ending')
+  }
+  function ready(reveal=false){
+    if(screen.hidden) return
+    screen.classList.remove('waiting')
+    document.querySelector<HTMLButtonElement>('#leave')!.focus()
+    reset(reveal)
+  }
+  retry.onclick=()=>{
+    dismiss()
     ready()
+  }
+  return (animated:boolean)=>{
+    motion=animated
+    const cancel=motion && cinema?cinema.play(ready):undefined
+    if(!cancel) ready()
+    return ()=>{
+      dismiss()
+      cancel?.()
+    }
   }
 }

@@ -35,7 +35,12 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
   }
   const fill=new T.HemisphereLight(0xbcdcff,0x819bc1,1.04)
   const exterior=new T.Group()
-  exterior.add(ship,windowFrame,fill)
+  const craft=new T.Group()
+  ship.position.sub(origin)
+  windowFrame.position.sub(origin)
+  craft.add(ship,windowFrame)
+  craft.position.copy(origin)
+  exterior.add(craft,fill)
   exterior.visible=false
   scene.add(exterior)
 
@@ -57,11 +62,13 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
   const aim=new T.Vector3()
   const inside=local(0,0,1.44)
   let frame=0
-  return (ready:(reveal:boolean)=>void)=>{
+  function play(ready:(reveal:boolean)=>void){
+    craft.position.copy(origin)
+    craft.quaternion.identity()
     stage.append(canvas)
     stage.hidden=false
     skip.hidden=false
-    skip.focus()
+    skip.focus({preventScroll:true})
     exterior.visible=true
     let elapsed=0, last=0
     function finish(reveal=false){
@@ -97,6 +104,58 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
     }
     skip.onclick=()=>finish()
     frame=requestAnimationFrame(render)
-    return ()=>finish()
+    return ()=>{if(!stage.hidden) finish()}
   }
+
+  function withdraw(f:Flight,motion:boolean,done:()=>void){
+    craft.position.copy(f.position)
+    craft.position.z+=3
+    craft.quaternion.copy(f.attitude)
+    exterior.visible=true
+    stage.append(canvas)
+    stage.hidden=false
+    const point=(x:number,y:number,z:number)=>new T.Vector3(x,y,z).applyQuaternion(f.attitude).add(craft.position)
+    const exit=new T.CatmullRomCurve3([
+      point(.66,1.02,1.22),point(1.7,2.4,1.5),point(4,4,4),
+      point(7,5,8),point(11,7,12)
+    ])
+    const focus=new T.CatmullRomCurve3([
+      point(.58,.89,1.25),point(.58,.89,1.25),point(0,0,1.4),
+      point(0,0,1.1),point(0,0,0)
+    ])
+    let elapsed=0,last=0
+    let settled=false
+    function render(now:number){
+      if(last && screen.clientWidth) elapsed+=Math.min(now-last,100)
+      last=now
+      const t=motion?Math.min(1,elapsed/3500):1
+      const u=1-(1-t)**1.55
+      exit.getPoint(u,camera.position)
+      camera.lookAt(focus.getPoint(u,aim))
+      camera.fov=42+8*u
+      const w=stage.clientWidth||1,h=stage.clientHeight||1
+      camera.setViewOffset(w,h,-w*.205*T.MathUtils.smoothstep(t,.3,1),0,w,h)
+      stage.style.opacity=String(T.MathUtils.smoothstep(t,0,.14))
+      draw()
+      if(t<1) frame=requestAnimationFrame(render)
+      else if(!settled){
+        settled=true
+        done()
+      }
+    }
+    const resize=new ResizeObserver(()=>{if(settled && stage.clientWidth) render(performance.now())})
+    resize.observe(stage)
+    render(performance.now())
+    return ()=>{
+      resize.disconnect()
+      cancelAnimationFrame(frame)
+      camera.clearViewOffset()
+      camera.fov=15
+      camera.updateProjectionMatrix()
+      stage.hidden=true
+      glass.prepend(canvas)
+      exterior.visible=false
+    }
+  }
+  return {play,withdraw}
 }

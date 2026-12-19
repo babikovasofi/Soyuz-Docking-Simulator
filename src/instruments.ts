@@ -12,7 +12,7 @@ export function approachCue(f:Flight):[string,Tone]{
   if(speed>.15 && (reserve<0 || d<1)) return ['Опасная скорость · держите −','danger']
   if(speed>.15 && reserve<Math.max(5,speed*2.7+.55)) return ['Тормозите · − до 0.12 м/с','warn']
   if(speed<-.005) return ['Удаление · нажмите +','warn']
-  if(d<3 && speed<.06) return ['Коротко + до 0.10 м/с','warn']
+  if(d<3 && speed>0 && speed<.06) return ['Медленное сближение · держи курс','ok']
   if(speed>1.85) return ['Снизьте до 1.80 м/с · −','warn']
   if(speed>=.06) return ['Сближение · отпустите тягу','ok']
   return ['Для сближения удерживайте +','motion']
@@ -62,7 +62,7 @@ export function instruments(){
     const d=Math.max(0,f.tip.z)
     const speed=-v.z
     show(el('distance'),number(d,d<10?2:1),d<.28?'ok':'plain')
-    show(el('speed'),number(speed,2),tone)
+    show(el('speed'),number(speed,Math.abs(speed)<.06 && speed!==0?3:2),tone)
     const offsets=[p.x,p.y,deg(angles.x),-deg(angles.y),-deg(angles.z)]
     const rates=[v.x,v.y,deg(w.x),-deg(w.y),-deg(w.z)]
     const limits=[.10,.10,.18,.18,.5]

@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 body{margin:0;background:#040509;font-family:Arial,sans-serif}
-main{position:relative;height:100dvh;overflow:hidden;isolation:isolate}
+main{position:relative;height:100dvh;overflow:clip;isolation:isolate}
 .earth{position:absolute;z-index:1;inset:11% -6% -7%;background:url(/earth-sharp.webp) center/100% 100% no-repeat;mask-image:linear-gradient(transparent 43%,#0003 45%,#000 47%);animation:orbit 32s ease-in-out infinite alternate}
 @keyframes orbit{from{transform:translate(-3%,-1%) scale(1.015)}to{transform:translate(3%,1%) scale(1.045)}}
 h1{

@@ -1,6 +1,6 @@
 # SoyuzDock · Показ тренажёра
 
-[Запустить](https://soyuzdock.ru/) · [Резервная запись, 66 с](https://soyuzdock.ru/demo.mp4) · [Локальная копия](../public/demo.mp4)
+[Запустить](https://soyuzdock.ru/) · [Резервная запись, 69 с](https://soyuzdock.ru/demo.mp4) · [Локальная копия](../public/demo.mp4)
 
 ## Сценарий на две минуты
 

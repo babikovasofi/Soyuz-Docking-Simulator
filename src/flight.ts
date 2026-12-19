@@ -47,11 +47,13 @@ export class Flight {
     const closing=-this.tipSpeed.z
     const angle=MathUtils.radToDeg(this.attitude.angleTo(this.aligned))
     // Учебные пределы, не паспортные допуски ССВП.
-    if(miss>.28) this.fail('Промах мимо конуса',`Смещение ${miss.toFixed(2)} м. До контакта сведите X и Y к нулю левой ручкой.`)
-    else if(closing>.15+1e-8) this.fail('Слишком быстро',`Скорость ${closing.toFixed(3)} м/с. Начните тормозить раньше клавишей Q или «−».`)
-    else if(closing<.06-1e-8) this.fail('Не хватило скорости',`Скорость ${closing.toFixed(3)} м/с. Цель при контакте — 0,06–0,15 м/с.`)
-    else if(angle>4 || this.angular.length()>MathUtils.degToRad(.5)) this.fail('Ошибка ориентации',`Отклонение ${angle.toFixed(1)}°. Выровняйте корабль по трём осям и погасите вращение.`)
-    else if(drift>.03) this.fail('Боковой снос',`Снос ${drift.toFixed(3)} м/с. Снизьте его до 0,03 м/с или меньше.`)
+    const rate=MathUtils.radToDeg(this.angular.length())
+    const fmt=(n:number,digits=2)=>n.toFixed(digits).replace('.',',')
+    if(miss>.28) this.fail('Штанга прошла мимо конуса',`Смещение ${fmt(miss)} м. Левой ручкой сведи X и Y к нулю, затем погаси дрейф встречной тягой.`)
+    else if(closing>.15+1e-8) this.fail('Слишком быстрое сближение',`Скорость касания — ${fmt(closing,3)} м/с. Предел — 0,15 м/с. Начни тормозить раньше кнопкой «−» или клавишей Q.`)
+    else if(angle>4) this.fail('Корабль не выровнен',`Отклонение ${fmt(angle,1)}°. Правой ручкой сведи тангаж и рыскание к нулю. Убери крен кнопками ↶ и ↷.`)
+    else if(rate>.5) this.fail('Корабль ещё вращался',`При касании ${fmt(rate,2)}°/с. Отпусти правую ручку раньше и дождись остановки вращения.`)
+    else if(drift>.03) this.fail('Боковой снос',`Снос ${fmt(drift,3)} м/с. Дай встречную тягу левой ручкой и снизь снос до 0,03 м/с или меньше.`)
     else {
       this.phase='capture'
       this.capturePosition.copy(this.position)
@@ -127,8 +129,8 @@ export class Flight {
       this.position.addScaledVector(this.velocity,dt).addScaledVector(acceleration,.5*dt*dt)
       this.velocity.addScaledVector(acceleration,dt)
       this.measure()
-      if(this.tip.z<=0) this.contact()
-      else if(this.position.length()>300) this.fail('Вне зоны подхода','Начните заново и проверьте направление тяги.')
+      if(this.tip.z<=0 && this.tipSpeed.z<0) this.contact()
+      else if(this.position.length()>300) this.fail('Корабль удалился от МКС','До станции больше 300 м. Начни заново и проверь направление тяги.')
     }
   }
 }

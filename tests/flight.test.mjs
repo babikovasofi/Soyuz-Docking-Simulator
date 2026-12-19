@@ -96,12 +96,11 @@ test('Сближение с 20 метров, захват и стягивани�
 })
 test('Проверяются скорость, снос, угол и попадание головки, а не только камеры',()=>{
   for(const [setup,reason] of [
-    [f=>f.position.x=.31,'Промах'],
+    [f=>f.position.x=.31,'мимо'],
     [f=>f.velocity.z=-.18,'быстро'],
-    [f=>f.velocity.z=-.02,'скорости'],
     [f=>f.velocity.x=.04,'снос'],
-    [f=>f.attitude.setFromAxisAngle(f.ruo.set(0,0,1),.1),'ориентации'],
-    [f=>{f.attitude.setFromAxisAngle(f.ruo.set(0,1,0),.11);f.ruo.setScalar(0)},'Промах']
+    [f=>f.attitude.setFromAxisAngle(f.ruo.set(0,0,1),.1),'выровнен'],
+    [f=>{f.attitude.setFromAxisAngle(f.ruo.set(0,1,0),.11);f.ruo.setScalar(0)},'мимо']
   ]){
     const f=inbound()
     setup(f)
@@ -174,9 +173,9 @@ test('У каждой причины неудачи есть действие д
   for(const [setup,hint] of [
     [f=>f.position.x=.31,/X и Y/],
     [f=>f.velocity.z=-.18,/тормозить/],
-    [f=>f.velocity.z=-.02,/0,06/],
-    [f=>f.velocity.x=.04,/Снизьте/],
-    [f=>f.attitude.setFromAxisAngle(new Vector3(0,0,1),.1),/Выровняйте/],
+    [f=>f.velocity.x=.04,/снизь/],
+    [f=>f.attitude.setFromAxisAngle(new Vector3(0,0,1),.1),/Правой/],
+    [f=>{f.position.z=.0001;f.angular.z=.02},/вращения/],
     [f=>f.position.z=301,/заново/]
   ]){
     const f=inbound()
@@ -184,5 +183,27 @@ test('У каждой причины неудачи есть действие д
     f.advance(6)
     assert.equal(f.phase,'failed')
     assert.match(f.result,hint)
+  }
+})
+
+test('Мягкое касание на 0,013 м/с ведёт к захвату и стягиванию',()=>{
+  const f=inbound()
+  f.position.set(.01,-.01,.013)
+  f.velocity.z=-.013
+  f.advance(.5)
+  assert.equal(approachCue(f)[1],'ok')
+  f.advance(.6)
+  assert.equal(f.phase,'capture')
+  f.advance(4)
+  assert.equal(f.phase,'docked')
+})
+
+test('Остановка и удаление у конуса не вызывают захват',()=>{
+  for(const speed of [0,.02]){
+    const f=inbound()
+    f.position.z=0
+    f.velocity.z=speed
+    f.advance(1)
+    assert.equal(f.phase,'approach')
   }
 })
