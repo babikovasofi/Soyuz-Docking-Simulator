@@ -17,7 +17,6 @@ export class Flight {
   readonly tip=new Vector3()
   readonly tipSpeed=new Vector3()
   private arm=new Vector3()
-  braking=false
   phase:'approach'|'capture'|'docked'|'failed'='approach'
   private captureTime=0
   private capturePosition=new Vector3()
@@ -59,7 +58,6 @@ export class Flight {
       this.captureAttitude.copy(this.attitude)
       this.velocity.setScalar(0)
       this.angular.setScalar(0)
-      this.braking=false
       this.result=`Контакт ${closing.toFixed(3)} м/с · смещение ${Math.round(miss*100)} см`
     }
   }
@@ -126,14 +124,6 @@ export class Flight {
         this.attitude.multiply(this.rotation).normalize()
       }
       const acceleration=this.axis.copy(this.rud).multiplyScalar(.04).applyQuaternion(this.attitude)
-      // Помощник компенсирует поперечную скорость конечной тягой, без телепортации.
-      if(this.braking){
-        const drift=Math.hypot(this.velocity.x,this.velocity.y)
-        const gain=Math.min(1/dt,.04/Math.max(drift,1e-12))
-        acceleration.x=-this.velocity.x*gain
-        acceleration.y=-this.velocity.y*gain
-        if(drift<=.04*dt) this.braking=false
-      }
       this.position.addScaledVector(this.velocity,dt).addScaledVector(acceleration,.5*dt*dt)
       this.velocity.addScaledVector(acceleration,dt)
       this.measure()

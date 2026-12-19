@@ -16,7 +16,6 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
   const keys=['KeyA','KeyD','KeyS','KeyW','ArrowLeft','ArrowRight','ArrowDown','ArrowUp','KeyE','KeyQ','KeyZ','KeyX']
   let flight=new Flight()
   let last=0, frame=0
-  const brake=el('brake') as HTMLButtonElement
   const cells=screen.querySelectorAll<HTMLTableCellElement>('.display td')
   const started=new Map<string,number>()
   const slow=(speed:number)=>Math.abs(speed)<.0005?'0.000':speed.toFixed(3)
@@ -34,9 +33,6 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
     angles.setFromQuaternion(flight.attitude,'YXZ')
     const deg=T.MathUtils.radToDeg
     const n=(x:number)=>Math.abs(x)<.005?'0.00':x.toFixed(2)
-    brake.setAttribute('aria-pressed',String(flight.braking))
-    brake.textContent=flight.braking?'Гашение…':'Гасить дрейф'
-    brake.disabled=flight.phase!=='approach'
     const hint=flight.brakeDistance+.4>=flight.tip.z && -v.z>.15 ? 'Тормозите · −'
       : flight.tip.z<3 && -v.z<.06?'Добавьте тягу · +'
       : flight.tip.z<3?'Контакт: 0,06–0,15 м/с':'ВСК-4   /   ПРИЧАЛ'
@@ -70,7 +66,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
     paint()
     if(flight.stop){clear();return}
     if(flight.phase==='approach' && started.size) sync()
-    if(flight.phase==='capture' || flight.braking || [flight.velocity,flight.angular,flight.rud,flight.ruo].some(v=>v.lengthSq()>1e-12)){
+    if(flight.phase==='capture' || [flight.velocity,flight.angular,flight.rud,flight.ruo].some(v=>v.lengthSq()>1e-12)){
       frame=requestAnimationFrame(tick)
     }
   }
@@ -85,10 +81,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
       const input=axes[i].clone().add(new T.Vector2(pair(i*4+1,i*4),pair(i*4+3,i*4+2))).clampLength(0,1)
       tilt(i,input,i===0?pair(9,8):pair(10,11))
       stick.classList.toggle('moving',input.lengthSq()>0)
-      if(i===0){
-        if(input.lengthSq()>0) flight.braking=false
-        flight.rud.set(input.x,input.y,pair(9,8))
-      }
+      if(i===0) flight.rud.set(input.x,input.y,pair(9,8))
       else flight.ruo.set(input.y,-input.x,pair(10,11))
     })
     for(const button of rockers) button.classList.toggle('down',!!pressed(button.dataset.code!))
@@ -133,12 +126,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
     }
     control.onpointerup=control.onpointercancel=control.onlostpointercapture=release
   }
-  brake.onclick=()=>change(()=>{flight.braking=!flight.braking})
   function key(e:KeyboardEvent){
-    if(e.code==='KeyB' && active() && e.type==='keydown' && !e.repeat && !e.ctrlKey && !e.metaKey){
-      brake.click()
-      return
-    }
     const code=(e.code==='Space'||e.code==='Enter') && e.target instanceof HTMLButtonElement
       ? e.target.dataset.code : e.code
     if(!code || !keys.includes(code) || !active() || e.ctrlKey || e.metaKey || e.altKey) return

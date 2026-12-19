@@ -64,16 +64,16 @@ test('Мягкая зона у центра и сохранение полной
   assert.ok(deflection(10,125)<.04)
   assert.equal(deflection(60,125),1)
 })
-test('Помощник гасит только боковой дрейф, без скачков скорости',()=>{
+test('После отпускания РУД боковой дрейф сохраняется по инерции',()=>{
   const f=new Flight()
-  f.velocity.set(.03,-.04,-.1)
-  f.braking=true
-  f.advance(.5)
-  assert.ok(Math.abs(f.velocity.x-.018)<1e-8)
+  f.rud.x=1
   f.advance(1)
-  assert.equal(f.braking,false)
-  assert.ok(Math.hypot(f.velocity.x,f.velocity.y)<1e-10)
-  assert.equal(f.velocity.z,-.1)
+  f.rud.x=0
+  const drift=f.velocity.x
+  assert.ok(drift>.03)
+  f.advance(10)
+  assert.ok(Math.abs(f.velocity.x-drift)<1e-9)
+  assert.ok(f.position.x>.65)
 })
 function inbound(){
   const f=new Flight()

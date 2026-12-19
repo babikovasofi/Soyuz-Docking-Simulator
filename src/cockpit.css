@@ -121,13 +121,9 @@
 #approach .thrust .down{color:#ffbc83;transform:scale(.9)}
 .roll::after{background:#85cbed}
 #approach .roll .down{color:#a7e4ff}
-#brake{position:absolute;top:2%;left:50%;transform:translateX(-50%);z-index:4;padding:0 16px;min-height:clamp(34px,5dvh,46px);font-size:clamp(12px,1.8dvh,16px)}
-#approach #brake:active{transform:translateX(-50%) translateY(1px)}
-#brake[aria-pressed=true]{color:#10232d;background:#c0eddf}
 #status{white-space:pre-line;line-height:1.55;width:min(42vw,390px);background:#07121ef0;pointer-events:none}
 .legend{white-space:nowrap;letter-spacing:.08em}
 @media(max-height:550px){
-  #brake{top:1%;font-size:11px;min-height:30px}
   .instrument{width:min(77dvh,47vw);top:52%}
 }
 .display{
