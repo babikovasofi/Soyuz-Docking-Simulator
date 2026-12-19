@@ -3,20 +3,20 @@ dialog[data-panel=rules]{width:min(760px,94vw)}
 #rules{padding:0}
 .tut{display:flex;flex-direction:column;padding:0 var(--pad) clamp(14px,2.2dvh,20px);outline:none}
 .tut-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(6px,1.4dvh,12px) 0 clamp(6px,1.2dvh,10px)}
-.tut-count{font:700 clamp(11px,1.6dvh,14px) Arial,sans-serif;letter-spacing:.1em;color:#16405e;font-variant-numeric:tabular-nums}
+.tut-count{font:700 clamp(13px,1.9dvh,17px) Arial,sans-serif;letter-spacing:.1em;color:#16405e;font-variant-numeric:tabular-nums}
 .tut-dots{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 #rules .tut-dot{width:9px;height:9px;min-height:0;padding:0;border:0;border-radius:50%;background:#0b2a4238;box-shadow:none;transition:width .2s,background .2s}
 #rules .tut-dot[aria-current=true]{width:26px;border-radius:6px;background:#0b2a42}
-.tut-stage{display:grid;align-content:center;min-height:clamp(92px,18dvh,138px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#2a5574 transparent;padding:clamp(4px,1dvh,10px) 0}
+.tut-stage{display:grid;align-content:center;min-height:clamp(84px,17dvh,124px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#2a5574 transparent;padding:clamp(2px,.7dvh,8px) 0}
 .tut-slide[hidden]{display:none}
-.tut-slide{padding:clamp(6px,1.6dvh,14px) 0}
-.tut-slide h3{margin:0 0 clamp(6px,1.2dvh,12px);font:700 clamp(19px,3.35dvh,31px)/1.18 Arial,sans-serif;color:#031526}
-.tut-slide p{margin:0;font:clamp(15px,2.55dvh,22px)/1.42 Arial,sans-serif;color:#0a263a}
+.tut-slide{padding:clamp(2px,.8dvh,8px) 0}
+.tut-slide h3{margin:0 0 clamp(6px,1.1dvh,12px);font:700 clamp(26px,5dvh,46px)/1.13 Arial,sans-serif;color:#031526}
+.tut-slide p{margin:0;font:clamp(20px,3.8dvh,34px)/1.32 Arial,sans-serif;color:#0a263a}
 .tut-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:clamp(8px,1.4dvh,14px);border-top:1px solid #0d355036}
 #rules .tut-btn{
   min-height:clamp(38px,5.4dvh,46px);min-width:clamp(116px,16vw,150px);justify-content:center;
   padding:0 clamp(16px,2vw,24px);border-radius:32px;border:1px solid #ffffffef;color:#031322;
-  font:600 clamp(13px,1.9dvh,16px) Arial,sans-serif;
+  font:600 clamp(14px,2dvh,17px) Arial,sans-serif;
   background:linear-gradient(165deg,#ffffff96,#c1e3ff3d 65%,#ffffff78);
   -webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%);
   box-shadow:inset 0 1px 3px #fff,inset 0 -2px 5px #456c9970,0 0 0 1px #234d7757,0 3px 8px #16375640;
@@ -37,8 +37,8 @@ dialog[data-panel=rules]{width:min(760px,94vw)}
   .tut-top{padding:4px 0 2px}
   .tut-stage{min-height:clamp(72px,26dvh,112px);padding:2px 0}
   .tut-slide{padding:4px 0}
-  .tut-slide h3{font-size:16px;margin-bottom:4px}
-  .tut-slide p{font-size:13px;line-height:1.38}
+  .tut-slide h3{font-size:21px;margin-bottom:4px}
+  .tut-slide p{font-size:16px;line-height:1.34}
   .tut-foot{padding-top:6px}
   #rules .tut-btn{min-height:36px;min-width:104px;font-size:12px;padding:0 14px}
 }
