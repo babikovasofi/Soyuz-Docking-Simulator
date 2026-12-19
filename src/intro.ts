@@ -1,22 +1,18 @@
 import * as T from 'three'
 import { Flight } from './flight'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { makeGagarin } from './gagarin'
 
 export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()=>void, camera:T.PerspectiveCamera){
-  const {scene:ship}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(import.meta.env.BASE_URL+'soyuz-ms.glb')
+  const ship=await makeGagarin()
   const start=new Flight()
   const origin=start.position.clone()
   origin.z+=3
   const local=(x:number,y:number,z:number)=>new T.Vector3(x,y,z).applyQuaternion(start.attitude).add(origin)
-  // Нос модели направлен вдоль +Z. Совмещаем конец штанги с расчётной точкой контакта.
-  ship.position.copy(local(0,0,.74))
-  ship.quaternion.copy(start.attitude)
-  ship.rotateY(Math.PI)
+  ship.position.copy(local(0,0,-3-110*.0078))
+  ship.quaternion.premultiply(start.attitude)
   // Условный иллюминатор связывает внешний план с круглым полем визира.
   const windowFrame=new T.Group()
-  windowFrame.position.copy(local(.55,.84,1.25))
+  windowFrame.position.copy(local(.58,.89,1.25))
   windowFrame.lookAt(local(1.09,1.66,1.06))
   const alloy=new T.MeshStandardMaterial({color:0xc2c9d2,roughness:.36,metalness:.45})
   const gasket=new T.MeshStandardMaterial({color:0x151921})
@@ -35,7 +31,7 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
     screw.position.set(.287*Math.cos(angle),.287*Math.sin(angle),.026)
     windowFrame.add(screw)
   }
-  const fill=new T.HemisphereLight(0xbcdcff,0x5979ad,.64)
+  const fill=new T.HemisphereLight(0xbcdcff,0x819bc1,1.04)
   const exterior=new T.Group()
   exterior.add(ship,windowFrame,fill)
   exterior.visible=false
@@ -48,13 +44,13 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
   // Одинаковое время между ключевыми кадрами, с замедлением у корпуса.
   const path=new T.CatmullRomCurve3([
     new T.Vector3(1,.4,3.8),new T.Vector3(4,2,9),new T.Vector3(14,6,24),
-    new T.Vector3(29,12,52),new T.Vector3(31,16,76),new T.Vector3(20,14,68),
-    local(11,8,22),local(6,4.5,8),local(2.1,3,2.1),local(.39,.6,1.3)
+    new T.Vector3(29,12,52),new T.Vector3(45,28,118),new T.Vector3(39,26,202),
+    local(14,11,16),local(7,6,4.6),local(2.1,3,1.8),local(.39,.6,1.3)
   ])
   const target=new T.CatmullRomCurve3([
     new T.Vector3(),new T.Vector3(0,0,-1),new T.Vector3(0,0,-4),
-    new T.Vector3(0,0,-8),new T.Vector3(0,0,-6),new T.Vector3(0,0,3),
-    local(0,0,-5),local(0,0,-1),local(.55,.84,1.25),local(.55,.84,1.25)
+    new T.Vector3(0,0,-8),new T.Vector3(0,0,-6),new T.Vector3(0,0,28),
+    local(0,0,-5),local(0,0,-1),local(.58,.89,1.25),local(.58,.89,1.25)
   ])
   const aim=new T.Vector3()
   const inside=local(0,0,1.44)

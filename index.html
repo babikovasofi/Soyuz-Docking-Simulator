@@ -37,6 +37,11 @@
         <circle r="107"/><circle r="93" opacity=".45"/>
         <path d="M-104 0H-3M3 0H104M0-104V-3M0 3V104"/>
         <path id="ticks"/>
+        <g class="target">
+          <path d="M-9 0H-2M2 0H9M0-9V-2M0 2V9"/>
+          <line id="errorLine" stroke-dasharray="1 2" stroke-width=".55"/>
+          <path id="diamond" d="M0-6L6 0 0 6-6 0Z"/>
+        </g>
         <g fill="#f4ffe4" stroke="none" font-size="5" text-anchor="middle">
           <text y="-97">0</text><text x="99" y="-3">90</text><text y="101">180</text><text x="-99" y="-3">270</text>
         </g>
@@ -44,13 +49,13 @@
     </div>
     <div class="screws" aria-hidden="true"></div>
   </div>
-  <div class="legend" id="guidance">ВСК-4　 /　 ПРИЧАЛ</div>
+  <div class="legend" id="guidance"></div>
   <div class="console left">
     <div class="display">
       <small>До порта</small>
       <div class="primary"><b id="distance"></b> м</div>
       <table id="translation">
-        <thead><tr><th aria-label="Ось"></th><th>Сдвиг, м</th><th>Скорость, м/с</th></tr></thead>
+        <thead><tr><th aria-label="Ось"></th><th>Сдвиг, м</th><th>Дрейф, м/с</th></tr></thead>
         <tbody>
         <tr><th scope="row">X</th><td></td><td></td></tr>
         <tr><th scope="row">Y</th><td></td><td></td></tr>
@@ -70,7 +75,7 @@
       <small>Сближение</small>
       <div class="primary"><b id="speed"></b> м/с</div>
       <table id="rotation">
-        <thead><tr><th>Ось</th><th>Угол, °</th><th>Скорость, °/с</th></tr></thead>
+        <thead><tr><th>Ось</th><th>Угол, °</th><th>Вращ., °/с</th></tr></thead>
         <tbody>
         <tr><th scope="row">Тангаж</th><td></td><td></td></tr>
         <tr><th scope="row">Рыск.</th><td></td><td></td></tr>
@@ -93,9 +98,10 @@
   <section id="options" hidden><label><input id="motion" type="checkbox"> Движение корабля и Земли</label></section>
   <section id="rules" hidden>
     <ol>
+      <li>Начните со 150 м. Сведите сдвиг, углы и боковые скорости к нулю. Зелёный означает, что показатель в норме. Белый показывает отклонение, голубой — движение. Оранжевый требует коррекции, красный предупреждает об опасности.</li>
       <li>WASD — смещение. Качелька под РУД: + (E) — тяга вперёд, − (Q) — назад. Отпустите, чтобы выключить тягу. Скорость сохранится. Стрелки — поворот носа, ↶ и ↷ (Z/X) — крен. После отпускания РУО вращение плавно гасится. Тяните левую ручку для смещения, правую — для поворота. Кнопки под ручками и клавиши удерживайте.</li>
       <li>X — смещение вправо, Y — вверх относительно порта. Первое число — положение в метрах, второе — скорость в м/с. Чтобы остановиться, дайте встречную тягу до нулевой скорости.</li>
-      <li>Совместите два креста мишени и удерживайте их в центре визира.</li>
+      <li>Совместите зелёный ромб с центром визира. Ромб отмечает мишень. Проверьте также сдвиг и углы на приборах.</li>
       <li>Боковой дрейф гасится только встречной тягой РУД или клавишами WASD: отклоните в противоположную сторону до нулевой скорости по X и Y. Автоматического торможения по X и Y у корабля нет.</li>
       <li>Перед контактом держите скорость 0,06–0,15 м/с, боковой снос не более 0,03 м/с. Совместите кресты и прекратите вращение.</li>
     </ol>

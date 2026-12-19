@@ -1,14 +1,12 @@
 # Soyuz Docking Simulator
 
-Симулятор стыковки «Союза». Запуск: `npm ci`, затем `npm run dev`. Проверка типов и сборка: `npm run build`. На заставке нажмите «Начать стыковку» или сдвиньте кнопку вправо. Ручной подход с 20 м до контакта. Боковой дрейф гасится только встречной тягой РУД или клавишами WASD. Цель при контакте — 0,06–0,15 м/с. Тяните ручки мышью или пальцами. Удерживайте кнопки или клавиши: WASD задают поперечную тягу, E/Q — продольные, стрелки — тангаж и рыскание, Z/X — крен. Кнопка «Заново» сбрасывает полёт. Проверка физики: `node --test tests/flight.test.mjs` (Node 24+).
+Симулятор стыковки «Союза». Запуск: `npm ci`, затем `npm run dev`. Проверка типов и сборка: `npm run build`. На заставке нажмите «Начать стыковку» или сдвиньте кнопку вправо. Ручной подход со 150 м до контакта. Следуйте подсказке под визиром. Выделенная строка показывает, что сводить к нулю. Зелёный ромб отмечает мишень. Боковой дрейф гасится только встречной тягой РУД или клавишами WASD. Цель при контакте — 0,06–0,15 м/с. Тяните ручки мышью или пальцами. Удерживайте кнопки или клавиши: WASD задают поперечную тягу, E/Q — продольные, стрелки — тангаж и рыскание, Z/X — крен. Кнопка «Заново» сбрасывает полёт. Проверка физики: `node --test tests/flight.test.mjs` (Node 24+).
 
 [Открыть симулятор на GitHub Pages](https://babikovasofi.github.io/Soyuz-Docking-Simulator/)
 
 ## Публикация
 
-Каждый push в ветку `main` запускает [сборку и публикацию](.github/workflows/pages.yml): тесты физики, `npm run build` с базовым путём `/Soyuz-Docking-Simulator/` и выкладку на GitHub Pages. Изменения появляются на сайте через минуту-две после push. Проверить ход сборки можно во вкладке Actions репозитория.
-
-Собственный домен подключается в Settings → Pages → Custom domain. Для площадки Selectel нужна запись `CNAME` на `babikovasofi.github.io` для поддомена (например, `www`) и `A`-записи GitHub Pages для корневого домена. После подключения домена базовый путь в workflow меняется на `/`.
+Каждый push в ветку `main` запускает [сборку и публикацию](.github/workflows/pages.yml): тесты физики, `npm run build` и выкладку на GitHub Pages. Сайт открывается на собственном домене [soyuzdock.ru](https://soyuzdock.ru) (DNS-зона в Selectel: `A`/`AAAA` на адреса GitHub Pages и `CNAME` для `www`). Прежний адрес `babikovasofi.github.io/Soyuz-Docking-Simulator/` перенаправляет на домен. Изменения появляются через минуту-две после push в `main`.
 
 [План хакатона и текущие задачи](PLAN.md)
 
@@ -60,6 +58,6 @@ SessionStart передаёт Codex текущий прогресс. PreToolUse 
 
 Вид главной страницы основан на фотографии NASA ISS066-E-001176 (кадрирование и ретушь). https://images.nasa.gov/details/iss066e001176
 
-В текущей заставке используется собственная геометрия с фототекстурой NASA. Модель во вступительном пролёте: Soyuz MS 3D model by Space Radar (spaceradar.ai), [MIT](public/LICENSE-space-radar.txt). https://models.spaceradar.ai/soyuz-ms
+На заставке и во вступлении используются общие сечения корпуса и фототекстура NASA ISS066-E-001176. Для пролёта в src/gagarin.ts достроены батареи, приборы и корма. Детали вне кадра снимка условны. Резервная модель: Soyuz MS 3D model by Space Radar (spaceradar.ai), [MIT](public/LICENSE-space-radar.txt). https://models.spaceradar.ai/soyuz-ms
 
 МКС: [NASA, ISS_stationary.glb](https://science.nasa.gov/resource/international-space-station-3d-model/). Конфигурация историческая. [Проверка сцены](docs/research/soyuz/approach.md).

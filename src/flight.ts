@@ -7,7 +7,7 @@ export function deflection(pixels:number,width:number){
   const travel=Math.max(55,width*.38)
   const dead=Math.max(5,travel*.10)
   const u=MathUtils.clamp((pixels-dead)/(travel-dead),0,1)
-  return u*(.24+.76*u)
+  return u*(.16+.84*u)
 }
 
 const reach=3
@@ -84,7 +84,7 @@ export class Flight {
     return Math.max(0,(speed*speed-.10**2)/(.08*Math.max(.1,1-this.attitude.x**2*2-this.attitude.y**2*2)))
   }
 
-  position = new Vector3(.65,-.35,20)
+  position = new Vector3(.65,-.35,150)
   velocity = new Vector3()
   attitude = new Quaternion().setFromEuler(new Euler(.025,.055,-.07,'YXZ'))
   angular = new Vector3()
@@ -128,7 +128,7 @@ export class Flight {
       this.velocity.addScaledVector(acceleration,dt)
       this.measure()
       if(this.tip.z<=0) this.contact()
-      else if(this.position.length()>100) this.fail('Вне зоны подхода','Начните заново и проверьте направление тяги.')
+      else if(this.position.length()>300) this.fail('Вне зоны подхода','Начните заново и проверьте направление тяги.')
     }
   }
 }

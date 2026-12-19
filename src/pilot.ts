@@ -1,3 +1,4 @@
+import {instruments} from './instruments'
 import {makeGrips} from './grips'
 import * as T from 'three'
 import {Flight,deflection} from './flight'
@@ -6,7 +7,8 @@ import {Flight,deflection} from './flight'
 export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
   const el=(id:string)=>document.getElementById(id)!
   const screen=el('approach')
-  const offset=new T.Vector3(), angles=new T.Euler()
+  const offset=new T.Vector3()
+  const indicate=instruments()
   const sticks=[el('rud'),el('ruo')]
   const tilt=makeGrips(sticks)
   const rockers=[...screen.querySelectorAll<HTMLButtonElement>('[data-code]')]
@@ -16,38 +18,20 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
   const keys=['KeyA','KeyD','KeyS','KeyW','ArrowLeft','ArrowRight','ArrowDown','ArrowUp','KeyE','KeyQ','KeyZ','KeyX']
   let flight=new Flight()
   let last=0, frame=0
-  const cells=screen.querySelectorAll<HTMLTableCellElement>('.display td')
   const started=new Map<string,number>()
-  const slow=(speed:number)=>Math.abs(speed)<.0005?'0.000':speed.toFixed(3)
   function ramp(code:string){
     const time=started.get(code)
-    return time===undefined ? 0 : .18+.82*Math.min(1,(performance.now()-time)/650)
+    if(time===undefined) return 0
+    const t=Math.min(1,(performance.now()-time)/1250)
+    return .14+.86*t*t*(3-2*t)
   }
 
-  function paint(){
+  function paint(force=false){
     camera.quaternion.copy(flight.attitude)
     camera.position.copy(flight.position)
     camera.position.z+=3
     camera.position.add(offset.set(0,.96,0).applyQuaternion(flight.attitude))
-    const {position:p,velocity:v,angular:w}=flight
-    angles.setFromQuaternion(flight.attitude,'YXZ')
-    const deg=T.MathUtils.radToDeg
-    const n=(x:number)=>Math.abs(x)<.005?'0.00':x.toFixed(2)
-    const hint=flight.brakeDistance+.4>=flight.tip.z && -v.z>.15 ? 'Тормозите · −'
-      : flight.tip.z<3 && -v.z<.06?'Добавьте тягу · +'
-      : flight.tip.z<3?'Контакт: 0,06–0,15 м/с':'ВСК-4   /   ПРИЧАЛ'
-    el('guidance').textContent=flight.phase==='approach'?hint:'ССВП'
-    el('distance').textContent=n(Math.max(0,flight.tip.z))
-    el('speed').textContent=slow(-v.z)
-    const readings=[
-      n(p.x),slow(v.x),n(p.y),slow(v.y),
-      n(deg(angles.x)),n(deg(w.x)),
-      n(-deg(angles.y)),n(-deg(w.y)),
-      n(-deg(angles.z)),n(-deg(w.z))
-    ]
-    readings.forEach((value,i)=>{
-      if(cells[i].textContent!==value) cells[i].textContent=value
-    })
+    indicate(flight,camera,force)
     el('status').textContent=flight.message+(flight.stop?'\n'+flight.result:'')
     draw()
   }
@@ -63,10 +47,11 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
     frame=0
     if(!active()) return
     advance()
-    paint()
+    const moving=flight.phase==='capture' || [flight.velocity,flight.angular,flight.rud,flight.ruo].some(v=>v.lengthSq()>1e-12)
+    paint(!moving || !!flight.stop)
     if(flight.stop){clear();return}
     if(flight.phase==='approach' && started.size) sync()
-    if(flight.phase==='capture' || [flight.velocity,flight.angular,flight.rud,flight.ruo].some(v=>v.lengthSq()>1e-12)){
+    if(moving){
       frame=requestAnimationFrame(tick)
     }
   }
@@ -82,7 +67,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
       tilt(i,input,i===0?pair(9,8):pair(10,11))
       stick.classList.toggle('moving',input.lengthSq()>0)
       if(i===0) flight.rud.set(input.x,input.y,pair(9,8))
-      else flight.ruo.set(input.y,-input.x,pair(10,11))
+      else flight.ruo.set(input.y,-input.x,pair(10,11)).multiplyScalar(.74)
     })
     for(const button of rockers) button.classList.toggle('down',!!pressed(button.dataset.code!))
   }
@@ -145,7 +130,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
   function reset(){
     flight=new Flight()
     clear()
-    paint()
+    paint(true)
   }
   el('reset').onclick=reset
   return reset
