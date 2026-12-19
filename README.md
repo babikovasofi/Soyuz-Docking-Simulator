@@ -60,6 +60,6 @@ SessionStart передаёт Codex текущий прогресс. PreToolUse 
 
 Вид главной страницы основан на фотографии NASA ISS066-E-001176 (кадрирование и ретушь). https://images.nasa.gov/details/iss066e001176
 
-В текущей заставке используется собственная геометрия с фототекстурой NASA. Модель во вступительном пролёте: Soyuz MS 3D model by Space Radar (spaceradar.ai), [MIT](public/LICENSE-space-radar.txt). https://models.spaceradar.ai/soyuz-ms
+На заставке и во вступлении используются общие сечения корпуса и фототекстура NASA ISS066-E-001176. Для пролёта в src/gagarin.ts достроены батареи, приборы и корма. Детали вне кадра снимка условны. Резервная модель: Soyuz MS 3D model by Space Radar (spaceradar.ai), [MIT](public/LICENSE-space-radar.txt). https://models.spaceradar.ai/soyuz-ms
 
 МКС: [NASA, ISS_stationary.glb](https://science.nasa.gov/resource/international-space-station-3d-model/). Конфигурация историческая. [Проверка сцены](docs/research/soyuz/approach.md).
