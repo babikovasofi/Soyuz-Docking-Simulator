@@ -6,9 +6,7 @@
 
 ## Публикация
 
-Каждый push в ветку `main` запускает [сборку и публикацию](.github/workflows/pages.yml): тесты физики, `npm run build` с базовым путём `/Soyuz-Docking-Simulator/` и выкладку на GitHub Pages. Изменения появляются на сайте через минуту-две после push. Проверить ход сборки можно во вкладке Actions репозитория.
-
-Собственный домен подключается в Settings → Pages → Custom domain. Для площадки Selectel нужна запись `CNAME` на `babikovasofi.github.io` для поддомена (например, `www`) и `A`-записи GitHub Pages для корневого домена. После подключения домена базовый путь в workflow меняется на `/`.
+Каждый push в ветку `main` запускает [сборку и публикацию](.github/workflows/pages.yml): тесты физики, `npm run build` и выкладку на GitHub Pages. Сайт открывается на собственном домене [soyuzdock.ru](https://soyuzdock.ru) (DNS-зона в Selectel: `A`/`AAAA` на адреса GitHub Pages и `CNAME` для `www`). Прежний адрес `babikovasofi.github.io/Soyuz-Docking-Simulator/` перенаправляет на домен. Изменения появляются через минуту-две после push в `main`.
 
 [План хакатона и текущие задачи](PLAN.md)
 
