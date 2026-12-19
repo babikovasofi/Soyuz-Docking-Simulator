@@ -1,12 +1,22 @@
-const dialog = document.querySelector('dialog')!
+import {initTutorial,resetTutorial} from './tutorial'
+
+const dialog = document.querySelector<HTMLDialogElement>('dialog')!
 function show(title:string, panel:string) {
+  dialog.dataset.panel = panel
   dialog.querySelector('h2')!.textContent = title
   dialog.querySelectorAll('section').forEach(section => section.hidden = section.id !== panel)
-  dialog.showModal()
+  if(!dialog.open) dialog.showModal()
+  if(panel==='rules') resetTutorial()
+}
+function openTutorial(){
+  show('Как стыковаться','rules')
+  document.querySelector<HTMLElement>('.tut')!.focus({preventScroll:true})
 }
 document.querySelector('#settings')!.addEventListener('click',()=>show('Настройки','options'))
-document.querySelector('#learn')!.addEventListener('click',()=>show('Как стыковаться','rules'))
+document.querySelector('#learn')!.addEventListener('click',openTutorial)
+document.querySelector('#help')!.addEventListener('click',openTutorial)
 document.querySelector('#back')!.addEventListener('click',()=>dialog.close())
+initTutorial()
 
 const start = document.querySelector<HTMLButtonElement>('#start')!
 const track = document.querySelector('nav')!

@@ -1,4 +1,5 @@
 import './cockpit.css'
+import './tutorial.css'
 import { makeSoyuz } from './ship'
 import * as T from 'three'
 

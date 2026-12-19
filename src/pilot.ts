@@ -36,7 +36,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
     draw()
   }
   function active(){
-    return !screen.hidden && !screen.matches('.waiting,.entering') && !document.hidden && screen.clientWidth>0
+    return !screen.hidden && !screen.matches('.waiting,.entering') && !document.hidden && screen.clientWidth>0 && !document.querySelector('dialog[open]')
   }
   function advance(){
     const now=performance.now()
@@ -127,6 +127,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
   }
   document.addEventListener('visibilitychange',resume)
   new ResizeObserver(resume).observe(screen)
+  document.querySelector('dialog')!.addEventListener('close',resume)
   function reset(){
     flight=new Flight()
     clear()

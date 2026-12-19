@@ -19,9 +19,10 @@
   touch-action:none;
 }
 #approach button:is(.down,:active){background:#b3f3eb52;box-shadow:inset 0 4px 8px #08212699;transform:translateY(2px)}
-#leave,#reset{position:absolute;top:3%;z-index:4}
-#leave{left:3%}
-#reset{right:3%}
+#reset{position:absolute;top:3%;right:3%;z-index:4}
+.top-left{position:absolute;top:3%;left:3%;z-index:4;display:flex;align-items:center;gap:8px}
+#approach #help{padding:0 14px;font-size:clamp(11px,1.5dvh,14px);opacity:.92}
+#approach.waiting .top-left #help{visibility:hidden}
 .instrument,.legend,#status{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%)}
 .instrument{
   width:var(--diam);aspect-ratio:1;container-type:inline-size;border-radius:50%;
@@ -65,7 +66,10 @@
 .moving{cursor:grabbing}
 @media(max-height:550px),(max-width:760px){
   .console{top:16%;bottom:2%;--side:24vw}
-  #leave,#reset{top:1%;padding:0 14px;min-height:38px}
+  #reset{top:1%;padding:0 12px;min-height:38px}
+  .top-left,#reset{top:1%}
+  #approach .top-left button{padding:0 12px;min-height:38px}
+  #approach #help{font-size:11px}
   .stick{width:min(70%,32dvh)}
   .legend{top:96.5%}
 }
@@ -193,7 +197,7 @@
 
 #approach.waiting{background:black}
 #approach.waiting::before,
-#approach.waiting > :not(#leave,#skip,#status,#exterior){visibility:hidden}
+#approach.waiting > :not(.top-left,#skip,#status,#exterior){visibility:hidden}
 #exterior{position:absolute;inset:0;background:#03060a url(/stars.png) center/cover}
 #exterior::after{content:"";position:absolute;inset:0;z-index:3;box-shadow:inset 0 0 16vmin #0009;pointer-events:none}
 #skip{position:absolute;right:3%;bottom:5%;z-index:4}
