@@ -1,6 +1,6 @@
 # Soyuz Docking Simulator
 
-Симулятор стыковки «Союза». Проект на этапе исследования.
+Симулятор стыковки «Союза». Запуск: `npm ci`, затем `npm run dev`. Проверка типов и сборка: `npm run build`. На заставке нажмите «Начать стыковку» или сдвиньте кнопку вправо. Ручной подход с 20 м до контакта. «Гасить дрейф» (B) плавно убирает боковую скорость без изменения скорости сближения. Цель при контакте — 0,06–0,15 м/с. Тяните ручки мышью или пальцами. Удерживайте кнопки или клавиши: WASD задают поперечную тягу, E/Q — продольные, стрелки — тангаж и рыскание, Z/X — крен. Кнопка «Заново» сбрасывает полёт. Проверка физики: `node --test tests/flight.test.mjs` (Node 24+).
 
 [План хакатона и текущие задачи](PLAN.md)
 
@@ -49,3 +49,9 @@ npm --prefix tools/rea run -s rea -- --version
 SessionStart передаёт Codex текущий прогресс. PreToolUse блокирует команды Bash по списку рискованных шаблонов и проверяет добавленные строки apply_patch на признаки секретов. Локальные .env и .env.* исключены, кроме примеров и шаблонов. Проверка патчей не охватывает запись через shell и сторонние инструменты.
 
 Основа — [harness-lite 0.2.1](https://github.com/VladislavEllert/harness-lite/tree/548e00646afff28d2cbb7f2696f08d92c1fe7c82). [Лицензия](.codex/harness-lite/LICENSE) и [сторонний код](.codex/harness-lite/NOTICE.md).
+
+Вид главной страницы основан на фотографии NASA ISS066-E-001176 (кадрирование и ретушь). https://images.nasa.gov/details/iss066e001176
+
+В текущей заставке используется собственная геометрия с фототекстурой NASA. Резервная модель: Soyuz MS 3D model by Space Radar (spaceradar.ai), [MIT](public/LICENSE-space-radar.txt). https://models.spaceradar.ai/soyuz-ms
+
+МКС: [NASA, ISS_stationary.glb](https://science.nasa.gov/resource/international-space-station-3d-model/). Конфигурация историческая. [Проверка сцены](docs/research/soyuz/approach.md).

@@ -6,3 +6,6 @@
 __pycache__/
 /tools/rea/node_modules/
 /.rea-local/
+
+/node_modules/
+/dist/

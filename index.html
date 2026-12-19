@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Союз — симулятор стыковки</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<aside>Поверните телефон горизонтально</aside>
+<main>
+<div class="earth"></div>
+<h1>СОЮЗ</h1>
+<canvas aria-label="Корабль «Союз»"></canvas>
+<div class="tools">
+  <button id="settings" aria-label="Настройки" title="Настройки">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M10 2h4l.6 2.6 2 .9 2.4-1.3 2.7 3-1.5 2.2.6 2.1 2.2 1-.9 3.9-2.6.1-1.4 1.7.4 2.5-3.6 1.7-1.8-2H11l-1.8 2-3.6-1.7.4-2.5-1.4-1.7-2.6-.1-.9-3.9 2.2-1 .6-2.1-1.5-2.2 2.7-3 2.4 1.3 2-.9Z"/><circle cx="12" cy="12" r="3.6"/></svg>
+  </button>
+  <button id="learn" aria-label="Как стыковаться" title="Как стыковаться">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.2 3.2 0 1 1 5 2.6Q12 12.7 12 14m0 3v.1"/></svg>
+  </button>
+</div>
+<nav aria-label="Симулятор">
+  <button id="start" aria-description="Нажмите или потяните вправо">Начать стыковку <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  <svg class="trail" aria-hidden="true" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2"><path opacity=".25" d="m6 5 7 7-7 7"/><path opacity=".55" d="m26 5 7 7-7 7"/><path d="m46 5 7 7-7 7"/></svg>
+</nav>
+<section id="approach" aria-label="Вид из визира" hidden>
+  <button id="leave">← Назад</button>
+  <button id="reset">Заново</button>
+  <div id="status" role="status"></div>
+  <div class="instrument">
+    <div class="glass">
+      <canvas id="view" aria-label="МКС со стороны модуля Рассвет"></canvas>
+      <svg class="scope" viewBox="-110 -110 220 220" fill="none" stroke="#f4ffe4" stroke-width=".54" aria-hidden="true">
+        <circle r="107"/><circle r="93" opacity=".45"/>
+        <path d="M-104 0H-3M3 0H104M0-104V-3M0 3V104"/>
+        <path id="ticks"/>
+        <g fill="#f4ffe4" stroke="none" font-size="5" text-anchor="middle">
+          <text y="-97">0</text><text x="99" y="-3">90</text><text y="101">180</text><text x="-99" y="-3">270</text>
+        </g>
+      </svg>
+    </div>
+    <div class="screws" aria-hidden="true"></div>
+  </div>
+  <button id="brake" title="Помощник: остановить боковое движение (B)">Гасить дрейф</button>
+  <div class="legend" id="guidance">ВСК-4　 /　 ПРИЧАЛ</div>
+  <div class="console left">
+    <div class="display">
+      <small>До порта</small>
+      <div class="primary"><b id="distance"></b> м</div>
+      <table id="translation">
+        <thead><tr><th aria-label="Ось"></th><th>Сдвиг, м</th><th>Скорость, м/с</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">X</th><td></td><td></td></tr>
+        <tr><th scope="row">Y</th><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stick" id="rud" role="group" aria-label="РУД. Перетащите для перемещения или используйте WASD">
+
+    </div>
+    <div class="thrust" role="group" aria-label="Продольная тяга РУД">
+      <button data-code="KeyQ" aria-label="Тяга назад" title="Тяга назад · Q">−</button>
+      <button data-code="KeyE" aria-label="Тяга вперёд" title="Тяга вперёд · E">+</button>
+    </div>
+  </div>
+  <div class="console right">
+    <div class="display">
+      <small>Сближение</small>
+      <div class="primary"><b id="speed"></b> м/с</div>
+      <table id="rotation">
+        <thead><tr><th>Ось</th><th>Угол, °</th><th>Скорость, °/с</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Тангаж</th><td></td><td></td></tr>
+        <tr><th scope="row">Рыск.</th><td></td><td></td></tr>
+        <tr><th scope="row">Крен</th><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stick" id="ruo" role="group" aria-label="РУО. Перетащите для поворота или используйте стрелки">
+
+    </div>
+    <div class="thrust roll" role="group" aria-label="Крен РУО">
+      <button data-code="KeyZ" aria-label="Крен влево" title="Крен влево · Z">↶</button>
+      <button data-code="KeyX" aria-label="Крен вправо" title="Крен вправо · X">↷</button>
+    </div>
+  </div>
+</section>
+</main>
+<dialog aria-labelledby="heading">
+  <h2 id="heading"></h2>
+  <section id="options" hidden><label><input id="motion" type="checkbox"> Движение корабля и Земли</label></section>
+  <section id="rules" hidden>
+    <ol>
+      <li>WASD — смещение. Качелька под РУД: + (E) — тяга вперёд, − (Q) — назад. Отпустите, чтобы выключить тягу. Скорость сохранится. Стрелки — поворот носа, ↶ и ↷ (Z/X) — крен. После отпускания РУО вращение плавно гасится. Тяните левую ручку для смещения, правую — для поворота. Кнопки под ручками и клавиши удерживайте.</li>
+      <li>X — смещение вправо, Y — вверх относительно порта. Первое число — положение в метрах, второе — скорость в м/с. Чтобы остановиться, дайте встречную тягу до нулевой скорости.</li>
+      <li>Совместите два креста мишени и удерживайте их в центре визира.</li>
+      <li>Дайте встречную тягу или нажмите «Гасить дрейф» (B). Помощник тормозит по X и Y, но не выравнивает положение и не останавливает сближение.</li>
+      <li>Перед контактом держите скорость 0,06–0,15 м/с, боковой снос не более 0,03 м/с. Совместите кресты и прекратите вращение.</li>
+    </ol>
+  </section>
+
+  <button id="back">Назад</button>
+</dialog>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

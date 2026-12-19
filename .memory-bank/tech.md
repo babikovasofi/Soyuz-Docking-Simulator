@@ -1,6 +1,6 @@
 # Техника
 
-Стек симулятора пока не выбран. Исходного кода приложения ещё нет.
+TypeScript, Three.js, Vite. После `npm ci` запускаем `npm run dev`. Команда `npm run build` проверяет типы и сборку. Сцена МКС в src/station.ts загружается по запросу.
 
 Харнесс использует Git и Python 3 со стандартной библиотекой.
 Codex читает AGENTS.md, навыки из .agents/skills и настройки из .codex/hooks.json.
