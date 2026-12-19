@@ -57,7 +57,7 @@ function leave(){
   update()
 }
 document.querySelector('#leave')!.addEventListener('click',leave)
-window.addEventListener('keydown',e=>{if(e.key==='Escape') leave()})
+window.addEventListener('keydown',e=>{if(e.key==='Escape' && !document.querySelector('dialog[open]')) leave()})
 
 const pointer = new T.Vector2()
 const smooth = new T.Vector2()
