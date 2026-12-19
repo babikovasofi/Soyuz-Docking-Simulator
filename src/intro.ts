@@ -44,12 +44,12 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
   // Одинаковое время между ключевыми кадрами, с замедлением у корпуса.
   const path=new T.CatmullRomCurve3([
     new T.Vector3(1,.4,3.8),new T.Vector3(4,2,9),new T.Vector3(14,6,24),
-    new T.Vector3(29,12,52),new T.Vector3(31,16,76),new T.Vector3(20,14,68),
+    new T.Vector3(29,12,52),new T.Vector3(45,28,118),new T.Vector3(39,26,202),
     local(14,11,16),local(7,6,4.6),local(2.1,3,1.8),local(.39,.6,1.3)
   ])
   const target=new T.CatmullRomCurve3([
     new T.Vector3(),new T.Vector3(0,0,-1),new T.Vector3(0,0,-4),
-    new T.Vector3(0,0,-8),new T.Vector3(0,0,-6),new T.Vector3(0,0,3),
+    new T.Vector3(0,0,-8),new T.Vector3(0,0,-6),new T.Vector3(0,0,28),
     local(0,0,-5),local(0,0,-1),local(.58,.89,1.25),local(.58,.89,1.25)
   ])
   const aim=new T.Vector3()

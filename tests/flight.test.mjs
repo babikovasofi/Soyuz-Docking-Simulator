@@ -1,3 +1,4 @@
+import {approachCue} from '../src/instruments.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Flight,deflection} from '../src/flight.ts'
@@ -107,4 +108,45 @@ test('Проверяются скорость, снос, угол и попад�
     assert.equal(f.phase,'failed')
     assert.ok(f.stop.includes(reason),f.stop)
   }
+})
+
+test('Полный заход со 150 м с ручными коррекциями и торможением по подсказке',()=>{
+  const f=new Flight()
+  assert.equal(f.position.z,150)
+  // Начальная ориентация YXZ. Гасим крен, затем тангаж и рыскание.
+  for(const [axis,angle] of [['z',.07],['x',-.025],['y',-.055]]){
+    f.ruo[axis]=Math.sign(angle)*.7
+    f.advance(Math.abs(angle)*180/Math.PI/.8)
+    f.ruo[axis]=0
+    f.advance(.5)
+  }
+  for(const axis of ['x','y']){
+    f.rud[axis]=-Math.sign(f.position[axis])
+    f.advance(Math.sqrt(Math.abs(f.position[axis])/.04))
+    f.rud[axis]=0
+    f.braking=true
+    f.advance(5)
+  }
+  f.rud.z=-1
+  f.advance(45)
+  f.rud.z=0
+  for(let i=0;i<240 && approachCue(f)[1]==='ok';i++) f.advance(.25)
+  assert.match(approachCue(f)[0],/Тормозите/)
+  f.advance(1.5)
+  f.rud.z=1
+  f.advance(42)
+  f.rud.z=0
+  assert.equal(approachCue(f)[1],'ok')
+  f.advance(60)
+  assert.equal(f.phase,'docked',f.stop)
+})
+
+test('Оранжевое предупреждение предшествует опасной скорости',()=>{
+  const f=inbound()
+  f.velocity.z=-.5
+  f.position.z=7
+  f.advance(.1)
+  assert.equal(approachCue(f)[1],'warn')
+  f.advance(9)
+  assert.equal(approachCue(f)[1],'danger')
 })
