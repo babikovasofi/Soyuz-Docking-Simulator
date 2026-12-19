@@ -220,3 +220,6 @@
 .display .correct{background:linear-gradient(90deg,#ffb75020,transparent)}
 #rotation th:first-child{width:32%}
 #rotation th:nth-child(2){width:27%}
+.scope .target{stroke:#89ff95;stroke-width:1.55;stroke-linejoin:round;filter:drop-shadow(0 0 1px #041309) drop-shadow(0 0 1px #43ff70)}
+#errorLine{stroke-width:.9}
+#approach.entering .console{pointer-events:none}

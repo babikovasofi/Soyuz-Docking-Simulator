@@ -6,9 +6,37 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
 import { makePort } from './port'
 
+// Резерв для демонстрации при недоступности большого файла станции.
+// Расположение порта, мишень и расчёт контакта остаются прежними.
+function simpleStation(){
+  const scene=new T.Group()
+  const hull=new T.MeshStandardMaterial({color:0xc2c9cc})
+  const cells=new T.MeshStandardMaterial({color:0x334a71})
+  const module=new T.Mesh(new T.CylinderGeometry(1,1.3,6,36),hull)
+  module.name='Rassvet'
+  scene.add(module)
+  function box(x:number,y:number,z:number,w:number,h:number,d:number,material=hull){
+    const part=new T.Mesh(new T.BoxGeometry(w,h,d),material)
+    part.position.set(x,y,z)
+    scene.add(part)
+  }
+  box(0,5,0,19,4,4)
+  box(0,8,0,3,6,3)
+  box(0,11,0,83,2,2)
+  for(const side of [-1,1]){
+    for(const x of [18,25,34,41]){
+      for(let j=0;j<12;j++) box(x*side,11,(j-5.5)*4,6,.45,3.88,cells)
+    }
+  }
+  return {scene}
+}
+
 export async function loadStation(){
   const [{scene:model},port] = await Promise.all([
-    new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}station.glb`),makePort()
+    new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}station.glb`).catch(error=>{
+      console.warn('Используем упрощённую модель МКС',error)
+      return simpleStation()
+    }),makePort()
   ])
   const module = model.getObjectsByProperty('isObject3D',true).find(node=>node.name.includes('Rassvet'))
   if(!module) throw new Error('В модели не найден МРМ-1.')
@@ -83,11 +111,11 @@ export async function loadStation(){
   })
   const reset=pilot(camera,draw)
   return (motion:boolean)=>{
-    function ready(){
+    function ready(reveal=false){
       if(screen.hidden) return
       screen.classList.remove('waiting')
       document.querySelector<HTMLButtonElement>('#leave')!.focus()
-      reset()
+      reset(reveal)
     }
     if(motion && play) return play(ready)
     ready()

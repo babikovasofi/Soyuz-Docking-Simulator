@@ -5,6 +5,8 @@ import { makeGagarin } from './gagarin'
 export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()=>void, camera:T.PerspectiveCamera){
   const ship=await makeGagarin()
   const start=new Flight()
+  // На внешнем плане корабль ещё смотрит на станцию.
+  start.attitude.identity()
   const origin=start.position.clone()
   origin.z+=3
   const local=(x:number,y:number,z:number)=>new T.Vector3(x,y,z).applyQuaternion(start.attitude).add(origin)
@@ -55,7 +57,7 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
   const aim=new T.Vector3()
   const inside=local(0,0,1.44)
   let frame=0
-  return (ready:()=>void)=>{
+  return (ready:(reveal:boolean)=>void)=>{
     stage.append(canvas)
     stage.hidden=false
     skip.hidden=false
@@ -71,11 +73,9 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
       camera.fov=15
       camera.updateProjectionMatrix()
       if(reveal){
-        screen.classList.add('entering')
-        const transition=screen.animate([{filter:'brightness(0)',transform:'scale(1.32)'},{filter:'brightness(1)',transform:'scale(1)'}],{duration:650,easing:'ease-out'})
-        transition.onfinish=transition.oncancel=()=>screen.classList.remove('entering')
+        screen.animate([{filter:'brightness(0)',transform:'scale(1.32)'},{filter:'brightness(1)',transform:'scale(1)'}],{duration:650,easing:'ease-out'})
       }
-      ready()
+      ready(reveal)
     }
     function render(now:number){
       if(last && screen.clientWidth) elapsed+=Math.min(now-last,100)

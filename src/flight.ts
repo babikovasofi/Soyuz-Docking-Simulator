@@ -86,7 +86,7 @@ export class Flight {
 
   position = new Vector3(.65,-.35,150)
   velocity = new Vector3()
-  attitude = new Quaternion().setFromEuler(new Euler(.025,.055,-.07,'YXZ'))
+  attitude = new Quaternion().setFromEuler(new Euler(.245,.19,-.12,'YXZ'))
   angular = new Vector3()
   rud = new Vector3()
   ruo = new Vector3()

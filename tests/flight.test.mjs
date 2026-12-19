@@ -1,4 +1,5 @@
-import {approachCue} from '../src/instruments.ts'
+import {PerspectiveCamera,Vector3} from 'three'
+import {approachCue,bearing} from '../src/instruments.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Flight,deflection} from '../src/flight.ts'
@@ -114,7 +115,7 @@ test('Полный заход со 150 м с ручными коррекциям
   const f=new Flight()
   assert.equal(f.position.z,150)
   // Начальная ориентация YXZ. Гасим крен, затем тангаж и рыскание.
-  for(const [axis,angle] of [['z',.07],['x',-.025],['y',-.055]]){
+  for(const [axis,angle] of [['z',.12],['x',-.245],['y',-.19]]){
     f.ruo[axis]=Math.sign(angle)*.7
     f.advance(Math.abs(angle)*180/Math.PI/.8)
     f.ruo[axis]=0
@@ -151,4 +152,37 @@ test('Оранжевое предупреждение предшествует �
   assert.equal(approachCue(f)[1],'warn')
   f.advance(9)
   assert.equal(approachCue(f)[1],'danger')
+})
+
+test('При поиске видна стрелка вниз и вправо, при наведении — точная проекция мишени',()=>{
+  const f=new Flight()
+  const camera=new PerspectiveCamera(15,1,.04,300)
+  camera.position.set(0,.96,153)
+  camera.quaternion.copy(f.attitude)
+  const edge=bearing(camera,new Vector3())
+  assert.ok(edge.outside && edge.x>0 && edge.y>0)
+  assert.ok(Math.abs(Math.hypot(edge.x,edge.y)-83)<1e-8)
+  camera.quaternion.identity()
+  const center=bearing(camera,new Vector3())
+  assert.ok(!center.outside && Math.hypot(center.x,center.y)<1e-8)
+  camera.position.x=2
+  const side=bearing(camera,new Vector3())
+  assert.ok(!side.outside && side.x<0)
+})
+
+test('У каждой причины неудачи есть действие для следующего захода',()=>{
+  for(const [setup,hint] of [
+    [f=>f.position.x=.31,/X и Y/],
+    [f=>f.velocity.z=-.18,/тормозить/],
+    [f=>f.velocity.z=-.02,/0,06/],
+    [f=>f.velocity.x=.04,/Снизьте/],
+    [f=>f.attitude.setFromAxisAngle(new Vector3(0,0,1),.1),/Выровняйте/],
+    [f=>f.position.z=301,/заново/]
+  ]){
+    const f=inbound()
+    setup(f)
+    f.advance(6)
+    assert.equal(f.phase,'failed')
+    assert.match(f.result,hint)
+  }
 })

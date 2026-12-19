@@ -128,11 +128,29 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
   document.addEventListener('visibilitychange',resume)
   new ResizeObserver(resume).observe(screen)
   document.querySelector('dialog')!.addEventListener('close',resume)
-  function reset(){
+  let departure=0
+  function reset(reveal=false){
+    cancelAnimationFrame(departure)
+    screen.classList.remove('entering')
     flight=new Flight()
     clear()
-    paint(true)
+    if(!reveal) return paint(true)
+    screen.classList.add('entering')
+    const end=flight.attitude.clone()
+    const begin=performance.now()
+    let lastFrame=begin, elapsed=0
+    function swing(now:number){
+      if(screen.hidden || !screen.classList.contains('entering')) return
+      if(!document.hidden && !document.querySelector('dialog[open]')) elapsed+=Math.min(100,now-lastFrame)
+      lastFrame=now
+      const t=T.MathUtils.smootherstep(elapsed,950,2600)
+      flight.attitude.identity().slerp(end,t)
+      if(t===1) screen.classList.remove('entering')
+      paint(t===0 || t===1)
+      if(t<1) departure=requestAnimationFrame(swing)
+    }
+    swing(begin)
   }
-  el('reset').onclick=reset
+  el('reset').onclick=()=>reset()
   return reset
 }

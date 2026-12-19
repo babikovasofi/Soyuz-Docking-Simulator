@@ -18,6 +18,18 @@ export function approachCue(f:Flight):[string,Tone]{
   return ['Для сближения удерживайте +','motion']
 }
 
+// Внутри поля показываем точную проекцию, за краем — направление поиска.
+export function bearing(camera:T.PerspectiveCamera,target:T.Vector3){
+  camera.updateMatrixWorld()
+  target.set(0,.96,.285).applyMatrix4(camera.matrixWorldInverse)
+  const radius=Math.hypot(target.x,target.y)
+  const field=-target.z*Math.tan(T.MathUtils.degToRad(camera.fov/2))
+  const outside=field<=0 || radius>field*.83
+  const angle=radius?Math.atan2(-target.y,target.x):0
+  const r=outside?83:110*radius/field
+  return {outside,x:r*Math.cos(angle),y:r*Math.sin(angle),angle}
+}
+
 export function instruments(){
   const el=(id:string)=>document.getElementById(id)!
   const cells=document.querySelectorAll<HTMLElement>('.display td')
@@ -30,12 +42,15 @@ export function instruments(){
     if(node.dataset.tone!==tone) node.dataset.tone=tone
   }
   return (f:Flight,camera:T.PerspectiveCamera,force:boolean)=>{
-    camera.updateMatrixWorld()
-    target.set(0,.96,.285).project(camera)
-    const k=target.z>1?-1:1
-    const scale=110*k/Math.max(1,Math.hypot(target.x,target.y)*1.32)
-    const x=target.x*scale,y=-target.y*scale
+    const {x,y,angle,outside}=bearing(camera,target)
+    const arrow=el('bearing'),name=el('targetName')
+    diamond.style.display=outside?'none':''
+    arrow.style.display=outside?'':'none'
+    arrow.setAttribute('transform',`translate(${x} ${y}) rotate(${deg(angle)})`)
     diamond.setAttribute('transform',`translate(${x} ${y})`)
+    name.setAttribute('x',String(x*.83))
+    name.setAttribute('y',String(y+(y>0?-17:21)))
+    name.style.display=!outside && Math.hypot(x,y)<18?'none':''
     line.setAttribute('x2',String(x))
     line.setAttribute('y2',String(y))
     const now=performance.now()
@@ -62,8 +77,14 @@ export function instruments(){
       show(cells[i*2+1],number(rates[i],i<2?3:1),still?'ok':fast?(near?'danger':'warn'):'motion')
     }
     const guide=(s:string,t:Tone='plain')=>show(el('guidance'),s,t)
+    if(el('approach').classList.contains('entering')) return guide('Следите за мишенью МКС','ok')
     if(f.phase!=='approach') return guide(f.message,f.phase==='failed'?'danger':'ok')
     if(tone==='danger'||tone==='warn') return guide(cue,tone)
+    if(outside){
+      const arrows=['→','↘','↓','↙','←','↖','↑','↗']
+      const direction=arrows[(Math.round(angle*4/Math.PI)+8)%8]
+      return guide(`Найдите МКС · правая ручка ${direction}`,'ok')
+    }
     const names=['X','Y','Тангаж','Рыскание','Крен']
     const directions=[['←','→'],['↓','↑'],['↓','↑'],['←','→'],['↶','↷']]
     for(const i of [2,3,4,0,1]){

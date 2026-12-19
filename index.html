@@ -45,7 +45,15 @@
         <g class="target">
           <path d="M-9 0H-2M2 0H9M0-9V-2M0 2V9"/>
           <line id="errorLine" stroke-dasharray="1 2" stroke-width=".55"/>
-          <path id="diamond" d="M0-6L6 0 0 6-6 0Z"/>
+          <g id="diamond">
+            <path d="M0-10L10 0 0 10-10 0Z" fill="#33ff8822"/>
+            <path d="M-14 0h4M10 0h4M0-14v4M0 10v4"/>
+          </g>
+          <g id="bearing">
+            <path d="M10 0-5-8-2 0-5 8Z" fill="#93ff9c"/>
+            <path d="M-11-6-7 0-11 6"/>
+          </g>
+          <text id="targetName" text-anchor="middle" stroke="#031e14" stroke-width="1.6" paint-order="stroke" fill="#adffba" font-family="Arial" font-size="7" font-weight="bold">МКС</text>
         </g>
         <g fill="#f4ffe4" stroke="none" font-size="5" text-anchor="middle">
           <text y="-97">0</text><text x="99" y="-3">90</text><text y="101">180</text><text x="-99" y="-3">270</text>
@@ -113,11 +121,11 @@
       <div id="tut-stage" class="tut-stage">
       <article class="tut-slide" data-title="Цель">
         <h3>Цель</h3>
-        <p>Подойди к порту «Рассвет» со 150 м.</p>
+        <p>Найди «Рассвет» со 150 м. Веди правую ручку по зелёной стрелке, пока не увидишь ромб.</p>
       </article>
       <article class="tut-slide" data-title="Ориентация">
         <h3>1. Ориентация · РУО</h3>
-        <p>Правой ручкой РУО выровняй корабль — все числа на правом приборе равны 0.</p>
+        <p>Совмести ромб с центром визира. Правой ручкой сведи тангаж и рыскание к нулю, кнопками ↶ и ↷ убери крен.</p>
       </article>
       <article class="tut-slide" data-title="Выравнивание">
         <h3>2. Выравнивание · РУД</h3>
