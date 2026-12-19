@@ -95,6 +95,8 @@ dialog h2{margin:0;font:700 clamp(18px,2.8dvh,26px) Arial,sans-serif;letter-spac
 }
 #back:hover{background:linear-gradient(165deg,#fff,#d6eeffd1)}
 #options:not([hidden]){padding:clamp(14px,2.4dvh,22px) var(--pad) clamp(16px,2.6dvh,24px);display:flex;align-items:center;gap:10px;font-weight:600}
+#options{flex-direction:column}
+#options a{color:inherit;font-size:14px;text-underline-offset:3px}
 #options[hidden]{display:none}
 
 aside{display:none}

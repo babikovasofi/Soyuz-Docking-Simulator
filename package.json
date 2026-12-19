@@ -1,6 +1,7 @@
 {
   "name": "soyuzdock",
   "version": "0.1.0",
+  "license": "AGPL-3.0-only",
   "private": true,
   "type": "module",
   "description": "SoyuzDock — интерактивный макет вида из ВСК для ручной стыковки «Союза» с МИМ-1 «Рассвет»",
