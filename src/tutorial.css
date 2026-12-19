@@ -15,18 +15,15 @@ dialog[data-panel=rules]{width:min(760px,94vw)}
 .tut-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:clamp(8px,1.4dvh,14px);border-top:1px solid #0d355036}
 #rules .tut-btn{
   min-height:clamp(38px,5.4dvh,46px);min-width:clamp(116px,16vw,150px);justify-content:center;
-  padding:0 clamp(16px,2vw,24px);border-radius:32px;border:1px solid #ffffffef;color:#031322;
+  padding:0 clamp(16px,2vw,24px);border-radius:15px;border:1px solid #ffffffef;color:#031322;
   font:600 clamp(14px,2dvh,17px) Arial,sans-serif;
-  background:linear-gradient(165deg,#ffffff96,#c1e3ff3d 65%,#ffffff78);
-  -webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%);
-  box-shadow:inset 0 1px 3px #fff,inset 0 -2px 5px #456c9970,0 0 0 1px #234d7757,0 3px 8px #16375640;
+  background:var(--glass-sheen);
+  -webkit-backdrop-filter:blur(8px) saturate(160%);backdrop-filter:blur(8px) saturate(160%);
+  box-shadow:var(--glass-edge);
   transition:background .2s,transform .12s,box-shadow .12s;
 }
-#rules .tut-btn.primary{
-  background:linear-gradient(165deg,#ffffffe8,#cfeaffb3 65%,#ffffffd9);
-  box-shadow:inset 0 2px 3px #fff,inset 0 -2px 5px #456c9980,0 0 0 1px #234d7766,0 4px 10px #16375652;
-}
-#rules .tut-btn:is(:hover,:focus-visible){background:linear-gradient(165deg,#fff,#d9efffe0)}
+#rules .tut-btn.primary{background:var(--glass-sheen),#ffffff30}
+#rules .tut-btn:enabled:is(:hover,:focus-visible){background:var(--glass-sheen),#ffffff66}
 #rules .tut-btn:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #456c9966,0 0 0 1px #234d7757}
 #rules .tut-btn:disabled{opacity:.38;cursor:default;box-shadow:inset 0 1px 2px #ffffff88,0 0 0 1px #234d7733}
 @media(hover:hover){.tut-dot:hover{background:#0b2a4266}}
@@ -41,4 +38,12 @@ dialog[data-panel=rules]{width:min(760px,94vw)}
   .tut-slide p{font-size:16px;line-height:1.34}
   .tut-foot{padding-top:6px}
   #rules .tut-btn{min-height:36px;min-width:104px;font-size:12px;padding:0 14px}
+}
+.tut-keys{
+  display:grid;grid-template-columns:1fr 1.15fr;gap:12px;
+  font:clamp(15px,min(2.7vw,2.9dvh),23px)/1.55 Arial,sans-serif;
+}
+.tut-keys kbd{font:700 1em Arial,sans-serif}
+@media(max-height:500px),(max-width:640px){
+  .tut-keys{font-size:clamp(13px,2.9vw,17px);line-height:1.42}
 }

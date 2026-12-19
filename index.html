@@ -35,10 +35,12 @@
   </div>
   <button id="reset">Заново</button>
   <section id="outcome" hidden aria-labelledby="reason">
-    <small>Стыковка не состоялась</small>
     <h2 id="reason"></h2>
     <p id="advice"></p>
-    <button id="retry">Повторить заход</button>
+    <button id="retry">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg>
+      Повторить заход
+    </button>
   </section>
   <div id="status" role="status"></div>
   <div class="instrument">
@@ -55,11 +57,7 @@
             <path d="M0-10L10 0 0 10-10 0Z" fill="#33ff8822"/>
             <path d="M-14 0h4M10 0h4M0-14v4M0 10v4"/>
           </g>
-          <g id="bearing">
-            <path d="M10 0-5-8-2 0-5 8Z" fill="#93ff9c"/>
-            <path d="M-11-6-7 0-11 6"/>
-          </g>
-          <text id="targetName" text-anchor="middle" stroke="#031e14" stroke-width="1.6" paint-order="stroke" fill="#adffba" font-family="Arial" font-size="7" font-weight="bold">МКС</text>
+          <path id="bearing" stroke-width=".85" d="M-6-5l5 5-5 5M1-5l5 5-5 5" fill="none" stroke-linecap="round"/>
         </g>
         <g fill="#f4ffe4" stroke="none" font-size="5" text-anchor="middle">
           <text y="-97">0</text><text x="99" y="-3">90</text><text y="101">180</text><text x="-99" y="-3">270</text>
@@ -85,8 +83,8 @@
 
     </div>
     <div class="thrust" role="group" aria-label="Продольная тяга РУД">
-      <button data-code="KeyQ" aria-label="Тяга назад" title="Тяга назад · Q">−</button>
-      <button data-code="KeyE" aria-label="Тяга вперёд" title="Тяга вперёд · E">+</button>
+      <button data-code="KeyQ" aria-label="Тяга назад" title="Тяга назад (Q)">−</button>
+      <button data-code="KeyE" aria-label="Тяга вперёд" title="Тяга вперёд (E)">+</button>
     </div>
   </div>
   <div class="console right">
@@ -106,8 +104,8 @@
 
     </div>
     <div class="thrust roll" role="group" aria-label="Крен РУО">
-      <button data-code="KeyZ" aria-label="Крен влево" title="Крен влево · Z">↶</button>
-      <button data-code="KeyX" aria-label="Крен вправо" title="Крен вправо · X">↷</button>
+      <button data-code="KeyZ" aria-label="Крен влево" title="Крен влево (Z)">↶</button>
+      <button data-code="KeyX" aria-label="Крен вправо" title="Крен вправо (X)">↷</button>
     </div>
   </div>
 </section>
@@ -121,13 +119,13 @@
   <section id="rules" hidden>
     <div class="tut" tabindex="-1">
       <div class="tut-top">
-        <span id="tut-count" class="tut-count">1 / 5</span>
+        <span id="tut-count" class="tut-count">1 / 6</span>
         <div id="tut-dots" class="tut-dots" aria-label="Шаги обучения"></div>
       </div>
       <div id="tut-stage" class="tut-stage">
       <article class="tut-slide" data-title="Найди МКС">
         <h3>1. Найди МКС</h3>
-        <p>Сначала поверни корабль правой ручкой по зелёной стрелке. Когда появится ромб, подведи его к центру визира.</p>
+        <p>Сначала поверни корабль правой ручкой в сторону двух зелёных галочек. Когда появится ромб, подведи его к центру визира.</p>
       </article>
       <article class="tut-slide" data-title="Выровняй корабль">
         <h3>2. Выровняй корабль</h3>
@@ -144,6 +142,23 @@
       <article class="tut-slide" data-title="Подойди к порту">
         <h3>5. Подойди к порту</h3>
         <p>Держи ромб в центре и следи за дрейфом. Ориентир при касании — 0,06–0,15 м/с. Если идёшь медленнее, разгоняться у порта не нужно.</p>
+      </article>
+      <article class="tut-slide" data-title="Клавиатура">
+        <h3>6. Клавиатура</h3>
+        <div class="tut-keys">
+          <div>
+            <strong>Движение</strong>
+            <div><kbd>W</kbd> вверх, <kbd>S</kbd> вниз</div>
+            <div><kbd>A</kbd> влево, <kbd>D</kbd> вправо</div>
+            <div><kbd>E</kbd> вперёд, <kbd>Q</kbd> назад</div>
+          </div>
+          <div>
+            <strong>Поворот корабля</strong>
+            <div><kbd>↑</kbd> нос вверх, <kbd>↓</kbd> вниз</div>
+            <div><kbd>←</kbd> нос влево, <kbd>→</kbd> вправо</div>
+            <div><kbd>Z</kbd> крен влево, <kbd>X</kbd> вправо</div>
+          </div>
+        </div>
       </article>
       </div>
       <footer class="tut-foot">

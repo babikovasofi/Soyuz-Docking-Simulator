@@ -115,13 +115,15 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
     stage.append(canvas)
     stage.hidden=false
     const point=(x:number,y:number,z:number)=>new T.Vector3(x,y,z).applyQuaternion(f.attitude).add(craft.position)
+    // После стягивания показываем соединение сбоку, чтобы корпус не закрывал порт.
+    const docked=f.phase==='docked'
     const exit=new T.CatmullRomCurve3([
       point(.66,1.02,1.22),point(1.7,2.4,1.5),point(4,4,4),
-      point(7,5,8),point(11,7,12)
+      docked?point(8,7,5):point(7,5,8),docked?point(14,11,6):point(11,7,12)
     ])
     const focus=new T.CatmullRomCurve3([
       point(.58,.89,1.25),point(.58,.89,1.25),point(0,0,1.4),
-      point(0,0,1.1),point(0,0,0)
+      point(0,0,1.1),docked?point(0,0,-2.45):point(0,0,0)
     ])
     let elapsed=0,last=0
     let settled=false

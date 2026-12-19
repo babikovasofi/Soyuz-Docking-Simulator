@@ -1,3 +1,9 @@
+:root{
+  --glass-sheen:radial-gradient(ellipse at 12% 0%,#ffffff45,transparent 58%),
+    linear-gradient(155deg,#ffffff26,#ffffff08 52%,#cbebff1a 80%,#ffffff38);
+  --glass-edge:inset 0 1px 1px #ffffffd9,inset 1px 0 3px #ffffff52,
+    inset 0 -2px 4px #071a303b,inset -1px -1px 2px #ffffff80,0 5px 14px #06182838;
+}
 *{box-sizing:border-box}
 body{margin:0;background:#040509;font-family:Arial,sans-serif}
 main{position:relative;height:100dvh;overflow:clip;isolation:isolate}
@@ -73,18 +79,18 @@ dialog{
   --pad:clamp(18px,3vw,32px);
   width:min(760px,94vw);max-width:94vw;max-height:92dvh;margin:auto;padding:0;
   border:1px solid #ffffffef;border-radius:clamp(26px,3vw,38px);overflow:hidden;color:#04192b;
-  background:linear-gradient(165deg,#ffffffdb 0%,#cfe8ffba 52%,#ffffffcc 100%);
+  background:var(--glass-sheen),linear-gradient(160deg,#f7fcffb8,#cbe4f896 60%,#ffffffaa);
   -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
   box-shadow:inset 0 2px 3px #fff,inset 0 -3px 8px #456c9980,inset 4px 0 8px #ffffffd9,
     0 0 0 1px #234d7766,0 12px 34px #0a2038a6;
 }
 dialog[data-panel=options]{width:min(460px,92vw)}
-dialog::backdrop{background:#06111c8c;backdrop-filter:blur(12px)}
+dialog::backdrop{background:#06111c66;backdrop-filter:blur(4px)}
 dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(14px,2.2dvh,20px) var(--pad) 0}
 dialog h2{margin:0;font:700 clamp(18px,2.8dvh,26px) Arial,sans-serif;letter-spacing:.01em;color:#04192b}
 #back{
   width:38px;min-height:38px;height:38px;padding:0;border-radius:50%;font-size:23px;line-height:1;color:#04192b;
-  background:linear-gradient(165deg,#ffffffd6,#c1e3ff70 65%,#ffffffb8);border:1px solid #ffffffee;
+  background:var(--glass-sheen);border:1px solid #ffffffee;
   box-shadow:inset 0 1px 2px #fff,inset 0 -2px 4px #456c9960,0 0 0 1px #234d7752,0 3px 7px #16375645;
 }
 #back:hover{background:linear-gradient(165deg,#fff,#d6eeffd1)}

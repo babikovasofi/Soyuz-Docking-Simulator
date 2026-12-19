@@ -4,7 +4,7 @@ import * as T from 'three'
 import {Flight,deflection} from './flight'
 
 
-export function pilot(camera:T.PerspectiveCamera,draw:()=>void,onFailure:(f:Flight)=>void){
+export function pilot(camera:T.PerspectiveCamera,draw:()=>void,onFinish:(f:Flight)=>void){
   const el=(id:string)=>document.getElementById(id)!
   const screen=el('approach')
   const offset=new T.Vector3()
@@ -27,8 +27,8 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void,onFailure:(f:Flig
   }
 
   function paint(force=false){
-    if(flight.phase==='failed'){
-      if(!screen.classList.contains('waiting')) onFailure(flight)
+    if(flight.phase==='failed' || flight.phase==='docked'){
+      if(!screen.classList.contains('waiting')) onFinish(flight)
       return
     }
     camera.quaternion.copy(flight.attitude)

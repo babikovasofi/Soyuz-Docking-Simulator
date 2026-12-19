@@ -60,7 +60,6 @@ export class Flight {
       this.captureAttitude.copy(this.attitude)
       this.velocity.setScalar(0)
       this.angular.setScalar(0)
-      this.result=`Контакт ${closing.toFixed(3)} м/с · смещение ${Math.round(miss*100)} см`
     }
   }
 

@@ -116,8 +116,12 @@ export async function loadStation(){
   const reset=pilot(camera,draw,f=>{
     screen.classList.add('waiting','ending')
     document.querySelector('#status')!.textContent=''
-    document.querySelector('#reason')!.textContent=f.stop
-    document.querySelector('#advice')!.textContent=f.result
+    const docked=f.phase==='docked'
+    outcome.classList.toggle('docked',docked)
+    outcome.querySelector('#reason')!.textContent=docked?f.stop:'Стыковка не состоялась'
+    const advice=outcome.querySelector<HTMLElement>('#advice')!
+    advice.hidden=docked
+    advice.textContent=docked?'':`${f.stop}. ${f.result}`
     function show(){
       outcome.hidden=false
       if(motion) outcome.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:420})

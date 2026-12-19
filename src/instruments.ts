@@ -9,12 +9,12 @@ type Tone='ok'|'motion'|'warn'|'danger'|'plain'
 export function approachCue(f:Flight):[string,Tone]{
   const d=f.tip.z, speed=-f.velocity.z
   const reserve=d-f.brakeDistance
-  if(speed>.15 && (reserve<0 || d<1)) return ['Опасная скорость · держите −','danger']
-  if(speed>.15 && reserve<Math.max(5,speed*2.7+.55)) return ['Тормозите · − до 0.12 м/с','warn']
-  if(speed<-.005) return ['Удаление · нажмите +','warn']
-  if(d<3 && speed>0 && speed<.06) return ['Медленное сближение · держи курс','ok']
-  if(speed>1.85) return ['Снизьте до 1.80 м/с · −','warn']
-  if(speed>=.06) return ['Сближение · отпустите тягу','ok']
+  if(speed>.15 && (reserve<0 || d<1)) return ['Опасная скорость: держите −','danger']
+  if(speed>.15 && reserve<Math.max(5,speed*2.7+.55)) return ['Тормозите кнопкой − до 0.12 м/с','warn']
+  if(speed<-.005) return ['Удаление: нажмите +','warn']
+  if(d<3 && speed>0 && speed<.06) return ['Медленное сближение: держи курс','ok']
+  if(speed>1.85) return ['Кнопкой − снизьте до 1.80 м/с','warn']
+  if(speed>=.06) return ['Сближение: отпустите тягу','ok']
   return ['Для сближения удерживайте +','motion']
 }
 
@@ -43,14 +43,12 @@ export function instruments(){
   }
   return (f:Flight,camera:T.PerspectiveCamera,force:boolean)=>{
     const {x,y,angle,outside}=bearing(camera,target)
-    const arrow=el('bearing'),name=el('targetName')
+    const chevrons=el('bearing')
     diamond.style.display=outside?'none':''
-    arrow.style.display=outside?'':'none'
-    arrow.setAttribute('transform',`translate(${x} ${y}) rotate(${deg(angle)})`)
+    chevrons.style.display=outside?'':'none'
+    chevrons.setAttribute('transform',`translate(${x} ${y}) rotate(${deg(angle)})`)
     diamond.setAttribute('transform',`translate(${x} ${y})`)
-    name.setAttribute('x',String(x*.83))
-    name.setAttribute('y',String(y+(y>0?-17:21)))
-    name.style.display=!outside && Math.hypot(x,y)<18?'none':''
+    line.style.display=outside?'none':''
     line.setAttribute('x2',String(x))
     line.setAttribute('y2',String(y))
     const now=performance.now()
@@ -80,11 +78,7 @@ export function instruments(){
     if(el('approach').classList.contains('entering')) return guide('Следите за мишенью МКС','ok')
     if(f.phase!=='approach') return guide(f.message,f.phase==='failed'?'danger':'ok')
     if(tone==='danger'||tone==='warn') return guide(cue,tone)
-    if(outside){
-      const arrows=['→','↘','↓','↙','←','↖','↑','↗']
-      const direction=arrows[(Math.round(angle*4/Math.PI)+8)%8]
-      return guide(`Найдите МКС · правая ручка ${direction}`,'ok')
-    }
+    if(outside) return guide('')
     const names=['X','Y','Тангаж','Рыскание','Крен']
     const directions=[['←','→'],['↓','↑'],['↓','↑'],['←','→'],['↶','↷']]
     for(const i of [2,3,4,0,1]){
@@ -92,18 +86,18 @@ export function instruments(){
       if(i<2 && Math.abs(rates[i])>.0005){
         const stopping=rates[i]**2/.08+Math.abs(rates[i])*.35
         const counter=i===0?(rates[i]>0?'A':'D'):(rates[i]>0?'S':'W')
-        if(error*rates[i]>0 || Math.abs(error)<=stopping+.05) return guide(`Гасите дрейф ${names[i]} · ${counter}`,'warn')
+        if(error*rates[i]>0 || Math.abs(error)<=stopping+.05) return guide(`Гасите дрейф ${names[i]}: ${counter}`,'warn')
       }
       if(Math.abs(error)<=limits[i]) continue
       cells[i*2].closest('tr')!.classList.add('correct')
       const side=i<2?'Левая':'Правая'
       const direction=directions[i][error>0?0:1]
-      if(i===4) return guide(`Крен к 0° · кнопка ${direction}`)
-      return guide(`${names[i]} к 0 · ${side} ручка ${direction}`)
+      if(i===4) return guide(`Крен к 0°: кнопка ${direction}`)
+      return guide(`${names[i]} к 0: ${side} ручка ${direction}`)
     }
     if(d>60 && speed<1.78) return guide('Держите + до 1.80 м/с','motion')
     if(d>10 && speed<.35) return guide('Держите + до 0.50 м/с','motion')
-    if(speed>=.06 && speed<=.15 && d<3) return guide('Контакт · 0.06–0.15 м/с','ok')
+    if(speed>=.06 && speed<=.15 && d<3) return guide('Контакт: 0.06–0.15 м/с','ok')
     guide(cue,tone)
   }
 }

@@ -224,22 +224,50 @@
 #errorLine{stroke-width:.9}
 #approach.entering .console{pointer-events:none}
 
+#approach :is(#leave,#help,#reset,#skip,#retry),.tools button{
+  color:white;font-weight:600;text-shadow:0 1px 3px #0009;
+  border:1px solid #ffffff85;border-radius:15px;
+  background:var(--glass-sheen),#0b142349;
+  backdrop-filter:blur(14px) saturate(165%);-webkit-backdrop-filter:blur(14px) saturate(165%);
+  box-shadow:var(--glass-edge);
+}
+#approach :is(#leave,#help,#reset,#skip,#retry):is(:hover,:focus-visible),.tools button:hover{
+  background:var(--glass-sheen),#ffffff22;
+}
+#approach :is(#leave,#help,#reset,#skip,#retry):active,.tools button:active{
+  box-shadow:inset 0 2px 6px #0006;transform:translateY(1px);
+}
+#approach.ending{
+  --glass-sheen:linear-gradient(155deg,#ffffff35,#ffffff09 55%,#ffffff20);
+  --glass-edge:inset 0 1px 2px #ffffff90,inset 0 -1px 3px #ffffff36,0 4px 12px #0003;
+}
+#approach.ending :is(#retry,#leave){
+  background:var(--glass-sheen),#0002;
+  backdrop-filter:grayscale(1) blur(8px);-webkit-backdrop-filter:grayscale(1) blur(8px);
+}
 #approach.ending #outcome{
   visibility:visible;position:absolute;z-index:5;left:5%;top:52%;transform:translateY(-50%);
   width:min(39vw,510px);box-sizing:border-box;padding:clamp(16px,3vw,40px);
-  border:1px solid #e5f6ff99;border-radius:clamp(20px,3vw,42px);
-  background:linear-gradient(145deg,#293b50e0,#071423d9);
-  box-shadow:inset 0 2px 3px #ffffff42,0 12px 50px #01081777;
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid #ffffff70;border-radius:clamp(20px,3vw,42px);
+  background:linear-gradient(145deg,#ffffff24,#ffffff08 55%,#ffffff15),#0003;
+  box-shadow:inset 0 2px 3px #ffffff42,0 12px 50px #0005;
+  backdrop-filter:grayscale(1) blur(2px);-webkit-backdrop-filter:grayscale(1) blur(2px);
 }
-#outcome small{font:bold clamp(10px,1vw,14px) Arial;letter-spacing:.13em;text-transform:uppercase;color:#c5d6e5}
-#outcome h2{margin:.48em 0 .4em;font:650 clamp(24px,3vw,42px)/1.07 Arial;letter-spacing:-.03em;color:#ff817a}
-#outcome p{margin:0 0 1.3em;font:clamp(15px,1.55vw,21px)/1.4 Arial;color:#f5fbff}
-#approach #retry{padding:.75em 1.4em;background:linear-gradient(155deg,#f3fcff,#a6cde7);color:#082137;border-radius:40px;font:bold clamp(14px,1.5vw,19px) Arial}
+#outcome h2{margin:0 0 .5em;text-wrap:balance;font:650 clamp(24px,3vw,42px)/1.07 Arial;letter-spacing:-.03em;color:#dc5656}
+#outcome p{margin:0 0 1.3em;font:clamp(15px,1.55vw,21px)/1.4 Arial;color:#fff}
+#approach #retry{
+  min-height:46px;padding:0 20px;gap:10px;
+  font:600 clamp(14px,1.3vw,17px)/1.2 Arial,sans-serif;
+  transition:background .16s,border-color .16s;
+}
+#retry svg{width:1.2em;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#approach #retry:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#outcome{text-align:center}
+#outcome.docked h2{color:#36a76d;margin-bottom:.75em}
+#outcome #retry{margin-inline:auto}
 @media(max-height:500px){
   #approach.ending #outcome{top:56%;width:43vw;padding:clamp(12px,4dvh,20px)}
   #outcome h2{font-size:clamp(18px,5.6dvh,26px)}
   #outcome p{font-size:clamp(12px,3.55dvh,16px);line-height:1.28;margin-bottom:1em}
-  #outcome small{font-size:9px}
   #approach #retry{min-height:36px;padding:8px 16px}
 }
