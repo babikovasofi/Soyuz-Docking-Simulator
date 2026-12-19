@@ -56,7 +56,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void){
     draw()
   }
   function active(){
-    return !screen.hidden && !document.hidden && screen.clientWidth>0
+    return !screen.hidden && !screen.matches('.waiting,.entering') && !document.hidden && screen.clientWidth>0
   }
   function advance(){
     const now=performance.now()

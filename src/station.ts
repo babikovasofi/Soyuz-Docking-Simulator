@@ -1,3 +1,4 @@
+import { makeIntro } from './intro'
 import { pilot } from './pilot'
 import { stationLights } from './light'
 import * as T from 'three'
@@ -55,7 +56,7 @@ export async function loadStation(){
     if(w!==width || h!==height){
       width=w
       height=h
-      renderer.setPixelRatio(Math.min(1.5,devicePixelRatio))
+      renderer.setPixelRatio(Math.min(canvas.parentElement?.id==="exterior" ? 1 : 1.5,devicePixelRatio))
       renderer.setSize(w,h,false)
       camera.aspect=w/h
       camera.updateProjectionMatrix()
@@ -76,5 +77,19 @@ export async function loadStation(){
     screw.style.transform=`rotate(${15+i*30}deg) translateY(-46.6cqw)`
     rim.append(screw)
   }
-  return pilot(camera,draw)
+  const screen=document.querySelector<HTMLElement>('#approach')!
+  const play=await makeIntro(scene,canvas,draw,camera).catch(error=>{
+    console.warn('Пролёт недоступен',error)
+  })
+  const reset=pilot(camera,draw)
+  return (motion:boolean)=>{
+    function ready(){
+      if(screen.hidden) return
+      screen.classList.remove('waiting')
+      document.querySelector<HTMLButtonElement>('#leave')!.focus()
+      reset()
+    }
+    if(motion && play) return play(ready)
+    ready()
+  }
 }

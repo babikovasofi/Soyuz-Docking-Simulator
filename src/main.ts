@@ -19,8 +19,14 @@ scene.add(pivot)
 const approach = document.querySelector<HTMLElement>('#approach')!
 const home = [...document.querySelectorAll<HTMLElement>('main > :not(#approach)')]
 const status = document.querySelector<HTMLElement>('#status')!
-let station: Promise<() => void> | undefined
+let station: ReturnType<typeof import('./station').loadStation> | undefined
+let cancelIntro:(()=>void)|undefined
+let session=0
 document.addEventListener('approach',async ()=>{
+  const id=++session
+  approach.getAnimations().forEach(animation=>animation.cancel())
+  approach.classList.remove('entering')
+  approach.classList.add('waiting')
   renderer.setAnimationLoop(null)
   home.forEach(el=>el.inert = true)
   approach.hidden = false
@@ -28,10 +34,12 @@ document.addEventListener('approach',async ()=>{
   status.textContent = 'Загрузка МКС…'
   try {
     station ??= import('./station').then(module=>module.loadStation())
-    const reset = await station
-    if(!approach.hidden) reset()
+    const begin = await station
+    if(id!==session) return
     status.textContent = ''
+    cancelIntro=begin(motion.checked)
   } catch(error) {
+    if(id!==session) return
     console.error(error)
     station = undefined
     status.textContent = 'МКС не загрузилась. Вернитесь назад и повторите попытку.'
@@ -39,7 +47,10 @@ document.addEventListener('approach',async ()=>{
 })
 function leave(){
   if(approach.hidden) return
+  session++
   approach.hidden = true
+  cancelIntro?.()
+  cancelIntro=undefined
   home.forEach(el=>el.inert = false)
   document.querySelector<HTMLButtonElement>('#start')!.focus()
   update()

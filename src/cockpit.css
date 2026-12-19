@@ -194,3 +194,11 @@
   .primary{margin:.35dvh 0 .55dvh;font-size:12px}
   .primary b{font-size:min(16cqw,6.6dvh)}
 }
+
+#approach.waiting{background:black}
+#approach.waiting::before,
+#approach.waiting > :not(#leave,#skip,#status,#exterior){visibility:hidden}
+#exterior{position:absolute;inset:0;background:#03060a url(/stars.png) center/cover}
+#exterior::after{content:"";position:absolute;inset:0;z-index:3;box-shadow:inset 0 0 16vmin #0009;pointer-events:none}
+#skip{position:absolute;right:3%;bottom:5%;z-index:4}
+#skip[hidden]{display:none}
