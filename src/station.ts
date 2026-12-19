@@ -7,7 +7,7 @@ import { makePort } from './port'
 
 export async function loadStation(){
   const [{scene:model},port] = await Promise.all([
-    new GLTFLoader().loadAsync('/station.glb'),makePort()
+    new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}station.glb`),makePort()
   ])
   const module = model.getObjectsByProperty('isObject3D',true).find(node=>node.name.includes('Rassvet'))
   if(!module) throw new Error('В модели не найден МРМ-1.')

@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 
+// На GitHub Pages сайт открывается из подпапки /Soyuz-Docking-Simulator/.
+// При подключении собственного домена VITE_BASE не задаём: сайт живёт в корне.
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   optimizeDeps: { include: ["three/addons/geometries/RoundedBoxGeometry.js"] },
   server: { host: '127.0.0.1', port: 5173, strictPort: true },
   preview: { host: '127.0.0.1', port: 4173, strictPort: true },

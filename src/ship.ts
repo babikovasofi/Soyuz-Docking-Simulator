@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // Сечения заданы в пикселях снимка ISS066-E-001176. Текстура рассчитана на вид спереди.
 export async function makeSoyuz() {
-  const map = await new T.TextureLoader().loadAsync('/gagarin.webp')
+  const map = await new T.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}gagarin.webp`)
   map.colorSpace = T.SRGBColorSpace
   map.anisotropy = 4
   const material = new T.MeshPhongMaterial({map, specular:0x171719, shininess:32, side:T.DoubleSide})

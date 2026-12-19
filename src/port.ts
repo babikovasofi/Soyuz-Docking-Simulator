@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // Учебная геометрия ССВП. За ноль принимаем плоскость входа в конус.
 export async function makePort(){
-  const grain = await new T.TextureLoader().loadAsync('/alloy.webp')
+  const grain = await new T.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}alloy.webp`)
   grain.anisotropy = 4
   function finish(color:number, roughness=.67, metalness=.16){
     return new T.MeshStandardMaterial({
