@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка условий контакта</title>
+<style>
+body{max-width:780px;margin:auto;background:#091423;color:#e6f4ff;font:17px/1.5 system-ui;padding:4vw}h1{font-size:28px}fieldset,article{background:#11263d;border:1px solid #335170;border-radius:12px;padding:14px;margin:12px 0}fieldset{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-width:0}legend,output{color:#7eead2;font-weight:bold}input[type=number]{display:block;background:#071527;color:white;font:inherit;width:100%;padding:6px;box-sizing:border-box;border:1px solid #6986a6;border-radius:6px}button{background:#245070;color:white;border:0;border-radius:6px;padding:10px;margin:3px;font:inherit;cursor:pointer}p{color:#bed1e4}output{display:block;font-size:21px}
+</style>
+<h1>Что решит программа за один кадр?</h1>
+<p>Учебная проверка условий SpaceX. X положителен перед портом. В последней строке введи шаг движения по осям в порядке приборов. 4 мм за кадр соответствуют 0,004 м за кадр.</p>
+<div id="cases"></div>
+<form id="inputs">
+<fieldset><legend>Положение, см</legend><label>X<input type="number" step="any" required></label><label>Y<input type="number" step="any" required></label><label>Z<input type="number" step="any" required></label></fieldset>
+<fieldset><legend>Ориентация, °</legend><label>Крен<input type="number" step="any" required></label><label>Тангаж<input type="number" step="any" required></label><label>Рыскание<input type="number" step="any" required></label></fieldset>
+<fieldset><legend>Шаг движения, мм за кадр</legend><label>По X<input type="number" step="any" required></label><label>По Y<input type="number" step="any" required></label><label>По Z<input type="number" step="any" required></label></fieldset>
+<label><input id="hit" type="checkbox"> Луч встретил поверхность в этом кадре</label>
+</form>
+<article aria-live="polite"><output id="result"></output><div id="why"></div></article>
+<p>Калькулятор показывает вызовы завершения в порядке проверки. Геометрию МКС здесь заменяет флажок. Совпадение двух событий не предсказывает, какой экран окажется сверху. Расстояние рассчитано по введённым смещениям без округления приборов.</p>
+<script>
+function evaluate(a,hit){
+ const [x,y,z]=a,r=Math.hypot(x,y,z),events=[];
+ const badAngle=a.slice(3,6).some(n=>Math.abs(n)>.2);
+ const fast=a.slice(6).some(n=>Math.abs(n)>4);
+ if(hit)events.push('FAIL · контакт');
+ if(r>50000)events.push('FAIL · дальше 500 м');
+ if(r<20&&x>0){
+  const faults=[badAngle?'ROTATION':'',fast?'SPEED':''].filter(Boolean);
+  events.push(faults.length?'FAIL · '+faults.join(', '):'SUCCESS');
+ }
+ return {r,events};
+}
+const form=document.querySelector('form'),fields=[...form.querySelectorAll('input[type=number]')],hit=document.getElementById('hit');
+function update(){
+ const values=fields.map(f=>f.valueAsNumber),out=document.getElementById('result'),info=document.getElementById('why');
+ if(!values.every(Number.isFinite)){out.textContent='Заполни все поля';info.textContent='';return}
+ const {r,events}=evaluate(values,hit.checked);
+ out.textContent=events.join(' → ')||'Полёт продолжается';
+ info.textContent='Дальность ≈ '+r.toFixed(3)+' см. '+(r>=20?'За пределами зоны оценки.':values[0]<=0?'Камера на плоскости порта или за ней.':'В зоне оценки.')+' Длина луча для следующей проверки — '+(r>50?'100':'10')+' см.';
+}
+form.oninput=update;form.onsubmit=e=>e.preventDefault();
+const cases=[['Допуск',[10,0,0,.2,0,0,-4,0,0]],['Три раза по 15 см',[15,15,15]],['За портом',[-5]],['Две ошибки',[10,0,0,0,.21,0,-5]],['Пересечение',[30],true],['Два события',[10],true]];
+for(const [title,values,touch] of cases){
+ const b=document.createElement('button');b.textContent=title;b.onclick=()=>{fields.forEach((f,i)=>f.value=values[i]??0);hit.checked=!!touch;update()};document.getElementById('cases').append(b);
+}
+document.querySelector('button').click();
+</script>
+</html>
