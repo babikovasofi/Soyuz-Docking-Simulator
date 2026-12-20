@@ -117,7 +117,8 @@ main:before{content:"";position:absolute;inset:0 0 42%;background:url(/stars.png
   button{padding:.75em 1em}
 }
 .source{
-  position:absolute;z-index:2;right:max(16px,env(safe-area-inset-right));bottom:4%;
+  --corner-gap:max(clamp(16px,2vw,32px),env(safe-area-inset-left),env(safe-area-inset-bottom));
+  position:absolute;z-index:2;left:var(--corner-gap);bottom:var(--corner-gap);
   padding:6px 10px;color:#0c1b2c;background:#ffffffa8;border-radius:10px;
   font:600 13px Arial,sans-serif;text-decoration:none;
 }
