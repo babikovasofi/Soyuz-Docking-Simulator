@@ -31,7 +31,8 @@ export function initTutorial() {
     slides.forEach((slide, i) => { slide.hidden = i !== index })
     ;[...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)))
     count.textContent = `${index + 1} / ${slides.length}`
-    prev.disabled = index === 0
+    if (index === 0 && document.activeElement === prev) next.focus({preventScroll:true})
+    prev.hidden = index === 0
     const last = index === slides.length - 1
     next.textContent = last ? 'Понятно' : 'Далее →'
     next.setAttribute('aria-label', last ? 'Закрыть обучение' : 'Следующий шаг')

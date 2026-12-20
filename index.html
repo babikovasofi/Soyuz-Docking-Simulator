@@ -108,55 +108,53 @@
 <dialog data-panel="rules" aria-labelledby="heading">
   <header>
     <h2 id="heading">Как стыковаться</h2>
+    <span id="tut-count" class="tut-count" aria-live="polite">1 / 6</span>
     <button id="back" type="button" aria-label="Закрыть" title="Закрыть">×</button>
   </header>
   <section id="rules">
     <div class="tut" tabindex="-1">
-      <div class="tut-top">
-        <span id="tut-count" class="tut-count">1 / 6</span>
-        <div id="tut-dots" class="tut-dots" aria-label="Шаги обучения"></div>
-      </div>
       <div id="tut-stage" class="tut-stage">
       <article class="tut-slide" data-title="Клавиатура">
-        <h3>1. Клавиатура</h3>
+        <h3>Клавиатура</h3>
         <div class="tut-keys">
           <div>
             <strong>Движение</strong>
-            <div><kbd>W</kbd> вверх, <kbd>S</kbd> вниз</div>
-            <div><kbd>A</kbd> влево, <kbd>D</kbd> вправо</div>
-            <div><kbd>E</kbd> вперёд, <kbd>Q</kbd> назад</div>
+            <span><kbd>W</kbd> вверх</span><span><kbd>S</kbd> вниз</span>
+            <span><kbd>A</kbd> влево</span><span><kbd>D</kbd> вправо</span>
+            <span><kbd>E</kbd> вперёд</span><span><kbd>Q</kbd> назад</span>
           </div>
           <div>
             <strong>Поворот корабля</strong>
-            <div><kbd>↑</kbd> нос вверх, <kbd>↓</kbd> вниз</div>
-            <div><kbd>←</kbd> нос влево, <kbd>→</kbd> вправо</div>
-            <div><kbd>Z</kbd> крен влево, <kbd>X</kbd> вправо</div>
+            <span><kbd>↑</kbd> нос вверх</span><span><kbd>↓</kbd> вниз</span>
+            <span><kbd>←</kbd> нос влево</span><span><kbd>→</kbd> вправо</span>
+            <span><kbd>Z</kbd> крен влево</span><span><kbd>X</kbd> вправо</span>
           </div>
         </div>
       </article>
       <article class="tut-slide" data-title="Найди МКС">
-        <h3>2. Найди МКС</h3>
+        <h3>Найди МКС</h3>
         <p>Сначала поверни корабль правой ручкой в сторону двух зелёных галочек. Когда появится ромб, подведи его к центру визира.</p>
       </article>
       <article class="tut-slide" data-title="Выровняй корабль">
-        <h3>3. Выровняй корабль</h3>
+        <h3>Выровняй корабль</h3>
         <p>Правой ручкой сведи тангаж и рыскание к нулю. Кнопками ↶ и ↷ убери крен. Дождись остановки вращения.</p>
       </article>
       <article class="tut-slide" data-title="Убери смещение">
-        <h3>4. Убери смещение</h3>
+        <h3>Убери смещение</h3>
         <p>Левой ручкой сведи X и Y к нулю. Корабль продолжит двигаться по инерции. Отклони ручку в обратную сторону, чтобы погасить дрейф.</p>
       </article>
       <article class="tut-slide" data-title="Начни сближение">
-        <h3>5. Начни сближение</h3>
+        <h3>Начни сближение</h3>
         <p>Удерживай «+» под левой ручкой, чтобы разогнаться. Отпусти кнопку для полёта по инерции. Для торможения удерживай «−».</p>
       </article>
       <article class="tut-slide" data-title="Подойди к порту">
-        <h3>6. Подойди к порту</h3>
+        <h3>Подойди к порту</h3>
         <p>Держи ромб в центре и следи за дрейфом. Ориентир при касании — 0,06–0,15 м/с. Если идёшь медленнее, разгоняться у порта не нужно.</p>
       </article>
       </div>
       <footer class="tut-foot">
         <button id="tut-prev" class="tut-btn" type="button" aria-label="Предыдущий шаг">← Назад</button>
+        <div id="tut-dots" class="tut-dots" aria-label="Шаги обучения"></div>
         <button id="tut-next" class="tut-btn primary" type="button">Далее →</button>
       </footer>
     </div>

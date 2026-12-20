@@ -90,8 +90,8 @@ dialog{
   --pad:clamp(18px,3vw,32px);
   width:min(760px,94vw);max-width:94vw;max-height:92dvh;margin:auto;padding:0;
   border:1px solid #ffffffef;border-radius:clamp(26px,3vw,38px);overflow:hidden;color:#04192b;
-  background:var(--glass-sheen),linear-gradient(160deg,#f7fcffb8,#cbe4f896 60%,#ffffffaa);
-  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  background:var(--glass-sheen),linear-gradient(160deg,#f7fcffa8,#def0fa84 60%,#ffffff96);
+  -webkit-backdrop-filter:blur(24px) saturate(135%);backdrop-filter:blur(24px) saturate(135%);
   box-shadow:inset 0 2px 3px #fff,inset 0 -3px 8px #456c9980,inset 4px 0 8px #ffffffd9,
     0 0 0 1px #234d7766,0 12px 34px #0a2038a6;
 }

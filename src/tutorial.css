@@ -2,14 +2,16 @@
 dialog[data-panel=rules]{width:min(760px,94vw)}
 #rules{padding:0}
 .tut{display:flex;flex-direction:column;padding:0 var(--pad) clamp(14px,2.2dvh,20px);outline:none}
-.tut-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(6px,1.4dvh,12px) 0 clamp(6px,1.2dvh,10px)}
-.tut-count{font:700 clamp(13px,1.9dvh,17px) Arial,sans-serif;letter-spacing:.1em;color:#16405e;font-variant-numeric:tabular-nums}
-.tut-dots{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.tut-count{
+  margin-left:auto;font:700 clamp(20px,3.3dvh,28px)/1 Arial,sans-serif;
+  color:#112c40;font-variant-numeric:tabular-nums;
+}
+.tut-dots{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
 #rules .tut-dot{width:9px;height:9px;min-height:0;padding:0;border:0;border-radius:50%;background:#0b2a4238;box-shadow:none;transition:width .2s,background .2s}
 #rules .tut-dot[aria-current=true]{width:26px;border-radius:6px;background:#0b2a42}
-.tut-stage{display:grid;align-content:center;min-height:clamp(84px,17dvh,124px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#2a5574 transparent;padding:clamp(2px,.7dvh,8px) 0}
+.tut-stage{display:grid;align-content:center;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#2a5574 transparent;padding:clamp(2px,.7dvh,8px) 0}
 .tut-slide[hidden]{display:none}
-.tut-slide{padding:clamp(2px,.8dvh,8px) 0}
+.tut-slide{padding:clamp(10px,1.8dvh,18px) 0}
 .tut-slide h3{margin:0 0 clamp(6px,1.1dvh,12px);font:700 clamp(26px,5dvh,46px)/1.13 Arial,sans-serif;color:#031526}
 .tut-slide p{margin:0;font:clamp(20px,3.8dvh,34px)/1.32 Arial,sans-serif;color:#0a263a}
 .tut-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:clamp(8px,1.4dvh,14px);border-top:1px solid #0d355036}
@@ -25,13 +27,13 @@ dialog[data-panel=rules]{width:min(760px,94vw)}
 #rules .tut-btn.primary{background:var(--glass-sheen),#ffffff30}
 #rules .tut-btn:enabled:is(:hover,:focus-visible){background:var(--glass-sheen),#ffffff66}
 #rules .tut-btn:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #456c9966,0 0 0 1px #234d7757}
-#rules .tut-btn:disabled{opacity:.38;cursor:default;box-shadow:inset 0 1px 2px #ffffff88,0 0 0 1px #234d7733}
+#tut-prev[hidden]{display:none}
 @media(hover:hover){.tut-dot:hover{background:#0b2a4266}}
 @media(max-height:500px),(max-width:640px){
   dialog header{padding-top:10px}
   dialog h2{font-size:15px}
   #back{width:32px;min-height:32px;height:32px;font-size:20px}
-  .tut-top{padding:4px 0 2px}
+  .tut-count{font-size:19px}
   .tut-stage{min-height:clamp(72px,26dvh,112px);padding:2px 0}
   .tut-slide{padding:4px 0}
   .tut-slide h3{font-size:21px;margin-bottom:4px}
@@ -40,15 +42,30 @@ dialog[data-panel=rules]{width:min(760px,94vw)}
   #rules .tut-btn{min-height:36px;min-width:104px;font-size:12px;padding:0 14px}
 }
 .tut-keys{
-  display:grid;grid-template-columns:1fr 1.15fr;gap:12px;
-  font:clamp(15px,min(2.7vw,2.9dvh),23px)/1.55 Arial,sans-serif;
+  display:grid;grid-template-columns:1fr 1.18fr;gap:4%;
+  font:500 clamp(16px,min(2.8vw,3.35dvh),24px)/1.15 Arial,sans-serif;
 }
-.tut-keys kbd{font:700 1em Arial,sans-serif}
+.tut-keys>div{
+  display:grid;grid-template-columns:auto auto;align-content:start;
+  row-gap:clamp(7px,1.2dvh,12px);column-gap:8px;
+}
+.tut-keys strong{grid-column:1/-1;font-size:1.04em}
+.tut-keys span{display:flex;align-items:center;gap:.38em;white-space:nowrap}
+.tut-keys kbd{
+  display:grid;place-items:center;flex:none;width:1.57em;height:1.57em;
+  font:700 1em/1 Arial,sans-serif;border-radius:.38em;
+  background:var(--glass-sheen),#ffffff36;border:1px solid #ffffffac;
+  box-shadow:inset 0 1px 1px #fff,0 1px 2px #0e223b40;
+}
 @media(max-height:500px),(max-width:640px){
-  .tut-keys{font-size:clamp(13px,2.9vw,17px);line-height:1.42}
+  .tut-keys{font-size:clamp(14px,min(2.9vw,5dvh),18px)}
+  .tut-keys>div{row-gap:5px}
+  .tut-keys kbd{height:1.35em}
+  .tut{padding-bottom:10px}
 }
 @media(max-height:300px){
-  .tut-keys{font-size:clamp(13px,5.6dvh,16px);line-height:1.28}
+  .tut-keys{font-size:14px}
+  .tut-keys>div{row-gap:3px}
   .tut-slide{padding:2px 0}
-  .tut{padding-bottom:9px}
+  .tut{padding-bottom:7px}
 }
