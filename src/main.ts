@@ -1,5 +1,6 @@
 import './cockpit.css'
 import './tutorial.css'
+import { preloadStation, watchStationLoad } from './stationAsset'
 import { makeSoyuz } from './ship'
 import * as T from 'three'
 
@@ -31,15 +32,17 @@ document.addEventListener('approach',async ()=>{
   home.forEach(el=>el.inert = true)
   approach.hidden = false
   document.querySelector<HTMLButtonElement>('#leave')!.focus()
-  status.textContent = 'Загрузка МКС…'
+  watchStationLoad(text=>{status.textContent=text})
   try {
     station ??= import('./station').then(module=>module.loadStation())
     const begin = await station
     if(id!==session) return
+    watchStationLoad()
     status.textContent = ''
     cancelIntro=begin(!reduced.matches)
   } catch(error) {
     if(id!==session) return
+    watchStationLoad()
     console.error(error)
     station = undefined
     status.textContent = 'МКС не загрузилась. Вернитесь назад и повторите попытку.'
@@ -48,6 +51,7 @@ document.addEventListener('approach',async ()=>{
 function leave(){
   if(approach.hidden) return
   session++
+  watchStationLoad()
   approach.hidden = true
   cancelIntro?.()
   cancelIntro=undefined
@@ -88,3 +92,7 @@ applyMotion()
 
 pivot.add(await makeSoyuz())
 update()
+
+// Сначала показываем заставку. В режиме экономии трафика ждём нажатия.
+const connection=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection
+if(!station && !connection?.saveData) preloadStation()

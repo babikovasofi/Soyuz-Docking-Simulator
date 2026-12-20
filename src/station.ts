@@ -4,6 +4,7 @@ import { stationLights } from './light'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
+import { stationBytes } from './stationAsset'
 import { makeStarfield } from './stars'
 import { makePort } from './port'
 
@@ -34,7 +35,7 @@ function simpleStation(){
 
 export async function loadStation(){
   const [{scene:model},port] = await Promise.all([
-    new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}station.glb`).catch(error=>{
+    stationBytes().then(data=>new GLTFLoader().parseAsync(data,'')).catch(error=>{
       console.warn('Используем упрощённую модель МКС',error)
       return simpleStation()
     }),makePort()
