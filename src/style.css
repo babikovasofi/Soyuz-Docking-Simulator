@@ -38,8 +38,13 @@ nav{
 nav::before{
   content:"";position:absolute;inset:0;z-index:-1;
   border:1px solid #ffffffcf;border-radius:inherit;
-  opacity:calc(1 - .45 * var(--progress,0));
-  transition:opacity .28s ease-out;
+  /* Стекло растворяется от левого края вслед за движением кнопки. */
+  --fade:linear-gradient(to right,transparent 28%,#0003 38%,#000c 51%,#000 62%);
+  --edge:calc(100% - 88% * var(--progress,0));
+  -webkit-mask:var(--fade) var(--edge) center / 300% 100% no-repeat;
+  mask:var(--fade) var(--edge) center / 300% 100% no-repeat;
+  opacity:calc(1 - .78 * var(--progress,0));
+  transition:opacity .28s ease-out,mask-position .28s ease-out;
   background:linear-gradient(165deg,#ffffff38, #e0efff08 48%, #ffffff27);
   -webkit-backdrop-filter:blur(3px) saturate(155%);
   backdrop-filter:blur(3px) saturate(155%);
@@ -131,8 +136,9 @@ main:before{content:"";position:absolute;inset:0 0 42%;background:url(/stars.png
   box-shadow:inset 0 2px 3px white,inset 0 -3px 6px #4e83b875,0 8px 18px #204a7460;
   transition:box-shadow .16s;
 }
-.holding .trail,nav.holding::before{transition:none}
+.holding .trail{transition:none}
+nav.holding::before{transition:opacity .09s linear,mask-position .09s linear}
 @media(max-height:500px){
   .trail{margin:0 1.5em}
 }
-@media(prefers-reduced-motion:reduce){#start,.holding #start,.trail,nav::before{transition:none}}
+@media(prefers-reduced-motion:reduce){#start,.holding #start,.trail,nav::before,nav.holding::before{transition:none}}
