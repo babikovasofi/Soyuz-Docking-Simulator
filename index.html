@@ -17,14 +17,17 @@
   <button id="start" aria-description="Нажмите или потяните вправо">Начать стыковку <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
   <svg class="trail" aria-hidden="true" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2"><path opacity=".25" d="m6 5 7 7-7 7"/><path opacity=".55" d="m26 5 7 7-7 7"/><path d="m46 5 7 7-7 7"/></svg>
 </nav>
-<section id="approach" aria-label="Вид из визира" hidden>
+<section id="approach" tabindex="-1" aria-label="Вид из визира" hidden>
   <div id="exterior" hidden></div>
   <button id="skip" hidden>Пропустить ›</button>
   <div class="top-left">
-    <button id="leave">← Назад</button>
-    <button id="help">? Обучение</button>
+    <button id="reset" aria-label="Начать заново" title="Начать заново">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg>
+    </button>
+    <button id="help" aria-label="Обучение" title="Обучение" aria-haspopup="dialog">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.75C12.8 12.8 12 13.4 12 15"/><circle cx="12" cy="19.5" r="1.25" fill="currentColor" stroke="none"/></svg>
+    </button>
   </div>
-  <button id="reset">Заново</button>
   <section id="outcome" hidden aria-labelledby="reason">
     <h2 id="reason"></h2>
     <p id="advice"></p>

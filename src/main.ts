@@ -31,7 +31,7 @@ document.addEventListener('approach',async ()=>{
   renderer.setAnimationLoop(null)
   home.forEach(el=>el.inert = true)
   approach.hidden = false
-  document.querySelector<HTMLButtonElement>('#leave')!.focus()
+  approach.focus({preventScroll:true})
   watchStationLoad(text=>{status.textContent=text})
   try {
     station ??= import('./station').then(module=>module.loadStation())
@@ -45,7 +45,7 @@ document.addEventListener('approach',async ()=>{
     watchStationLoad()
     console.error(error)
     station = undefined
-    status.textContent = 'МКС не загрузилась. Вернитесь назад и повторите попытку.'
+    status.textContent = 'МКС не загрузилась. Обновите страницу и повторите попытку.'
   }
 })
 function leave(){
@@ -59,7 +59,6 @@ function leave(){
   document.querySelector<HTMLButtonElement>('#start')!.focus()
   update()
 }
-document.querySelector('#leave')!.addEventListener('click',leave)
 window.addEventListener('keydown',e=>{if(e.key==='Escape' && !document.querySelector('dialog[open]')) leave()})
 
 const pointer = new T.Vector2()

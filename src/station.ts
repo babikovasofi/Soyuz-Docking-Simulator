@@ -144,7 +144,7 @@ export async function loadStation(){
   function ready(reveal=false){
     if(screen.hidden) return
     screen.classList.remove('waiting')
-    document.querySelector<HTMLButtonElement>('#leave')!.focus()
+    screen.focus({preventScroll:true})
     reset(reveal)
   }
   retry.onclick=()=>{
