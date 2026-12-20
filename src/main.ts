@@ -6,7 +6,6 @@ import * as T from 'three'
 
 import './controls'
 
-const motion = document.querySelector<HTMLInputElement>('#motion')!
 const canvas = document.querySelector('canvas')!
 const renderer = new T.WebGLRenderer({canvas, alpha:true, antialias:true})
 const scene = new T.Scene()
@@ -38,7 +37,7 @@ document.addEventListener('approach',async ()=>{
     const begin = await station
     if(id!==session) return
     status.textContent = ''
-    cancelIntro=begin(motion.checked)
+    cancelIntro=begin(!reduced.matches)
   } catch(error) {
     if(id!==session) return
     console.error(error)
@@ -64,15 +63,15 @@ const smooth = new T.Vector2()
 window.addEventListener('pointermove', e=>pointer.set(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5))
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function render(ms:number){
-  const t = !motion.checked ? 0 : ms/1000
+  const t = reduced.matches ? 0 : ms/1000
   smooth.lerp(pointer,.035)
-  if(!motion.checked) smooth.set(0,0)
+  if(reduced.matches) smooth.set(0,0)
   pivot.rotation.set(.055*Math.sin(t*.43)+smooth.y*.12,.14*Math.sin(t*.35)+smooth.x*.32,.055*Math.cos(t*.49))
   pivot.position.set(0,.24*Math.sin(t*.63)-smooth.y*.35,.46*Math.cos(t*.38))
   renderer.render(scene,camera)
 }
 function update(){
-  renderer.setAnimationLoop(!motion.checked || !approach.hidden ? null : render)
+  renderer.setAnimationLoop(reduced.matches || !approach.hidden ? null : render)
   render(0)
 }
 new ResizeObserver(()=>{
@@ -81,15 +80,10 @@ new ResizeObserver(()=>{
   render(performance.now())
 }).observe(canvas)
 function applyMotion(){
-  document.querySelector<HTMLElement>('.earth')!.style.animationPlayState = motion.checked ? 'running' : 'paused'
+  document.querySelector<HTMLElement>('.earth')!.style.animationPlayState = !reduced.matches ? 'running' : 'paused'
   update()
 }
-motion.checked = !reduced.matches
-motion.addEventListener('change',applyMotion)
-reduced.addEventListener('change',()=>{
-  motion.checked = !reduced.matches
-  applyMotion()
-})
+reduced.addEventListener('change',applyMotion)
 applyMotion()
 
 pivot.add(await makeSoyuz())

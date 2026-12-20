@@ -12,16 +12,7 @@
 <div class="earth"></div>
 <h1>СОЮЗ</h1>
 <canvas aria-label="Корабль «Союз»"></canvas>
-<div class="tools">
-  <button id="settings" aria-label="Настройки" title="Настройки">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M10 2h4l.6 2.6 2 .9 2.4-1.3 2.7 3-1.5 2.2.6 2.1 2.2 1-.9 3.9-2.6.1-1.4 1.7.4 2.5-3.6 1.7-1.8-2H11l-1.8 2-3.6-1.7.4-2.5-1.4-1.7-2.6-.1-.9-3.9 2.2-1 .6-2.1-1.5-2.2 2.7-3 2.4 1.3 2-.9Z"/><circle cx="12" cy="12" r="3.6"/></svg>
-    <span>Настройки</span>
-  </button>
-  <button id="learn" aria-label="Как стыковаться" title="Как стыковаться">
-    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.2 3.2 0 1 1 5 2.6Q12 12.7 12 14m0 3v.1"/></svg>
-    <span>Обучение</span>
-  </button>
-</div>
+<a class="source" href="https://github.com/babikovasofi/Soyuz-Docking-Simulator" target="_blank" rel="noopener noreferrer" aria-label="Исходный код и лицензия AGPL v3 на GitHub">GitHub</a>
 <nav aria-label="Симулятор">
   <button id="start" aria-description="Нажмите или потяните вправо">Начать стыковку <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
   <svg class="trail" aria-hidden="true" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2"><path opacity=".25" d="m6 5 7 7-7 7"/><path opacity=".55" d="m26 5 7 7-7 7"/><path d="m46 5 7 7-7 7"/></svg>
@@ -109,15 +100,12 @@
   </div>
 </section>
 </main>
-<dialog aria-labelledby="heading">
+<dialog data-panel="rules" aria-labelledby="heading">
   <header>
-    <h2 id="heading"></h2>
+    <h2 id="heading">Как стыковаться</h2>
     <button id="back" type="button" aria-label="Закрыть" title="Закрыть">×</button>
   </header>
-  <section id="options" hidden><label><input id="motion" type="checkbox"> Движение корабля и Земли</label>
-    <a href="https://github.com/babikovasofi/Soyuz-Docking-Simulator" target="_blank" rel="noopener noreferrer">Исходный код и лицензия AGPL v3</a>
-  </section>
-  <section id="rules" hidden>
+  <section id="rules">
     <div class="tut" tabindex="-1">
       <div class="tut-top">
         <span id="tut-count" class="tut-count">1 / 6</span>

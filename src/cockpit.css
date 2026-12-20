@@ -228,17 +228,17 @@
 #errorLine{stroke-width:.9}
 #approach.entering .console{pointer-events:none}
 
-#approach :is(#leave,#help,#reset,#skip,#retry),.tools button{
+#approach :is(#leave,#help,#reset,#skip,#retry){
   color:white;font-weight:600;text-shadow:0 1px 3px #0009;
   border:1px solid #ffffff85;border-radius:15px;
   background:var(--glass-sheen),#0b142349;
   backdrop-filter:blur(14px) saturate(165%);-webkit-backdrop-filter:blur(14px) saturate(165%);
   box-shadow:var(--glass-edge);
 }
-#approach :is(#leave,#help,#reset,#skip,#retry):is(:hover,:focus-visible),.tools button:hover{
+#approach :is(#leave,#help,#reset,#skip,#retry):is(:hover,:focus-visible){
   background:var(--glass-sheen),#ffffff22;
 }
-#approach :is(#leave,#help,#reset,#skip,#retry):active,.tools button:active{
+#approach :is(#leave,#help,#reset,#skip,#retry):active{
   box-shadow:inset 0 2px 6px #0006;transform:translateY(1px);
 }
 #approach.ending{
