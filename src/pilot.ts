@@ -125,12 +125,16 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void,onFinish:(f:Fligh
   window.addEventListener('keydown',key)
   window.addEventListener('keyup',key)
   window.addEventListener('blur',clear)
-  function resume(){
-    clear()
+  function redraw(){
     if(active() && !frame) frame=requestAnimationFrame(tick)
   }
+  function resume(){
+    clear()
+    redraw()
+  }
   document.addEventListener('visibilitychange',resume)
-  new ResizeObserver(resume).observe(screen)
+  // Панель браузера может менять высоту окна прямо во время удержания ручки.
+  new ResizeObserver(redraw).observe(screen)
   document.querySelector('dialog')!.addEventListener('close',resume)
   let departure=0
   function reset(reveal=false){

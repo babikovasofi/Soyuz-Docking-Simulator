@@ -4,6 +4,7 @@ import { stationLights } from './light'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
+import { makeStarfield } from './stars'
 import { makePort } from './port'
 
 // Резерв для демонстрации при недоступности большого файла станции.
@@ -64,7 +65,8 @@ export async function loadStation(){
     }
     node.material = wingMaterials.get(base)!
   })
-  scene.add(model,port)
+  const stars=makeStarfield()
+  scene.add(model,port,stars)
   model.traverse(node=>{
     if(node instanceof T.Mesh){
       node.castShadow=node.receiveShadow=true
@@ -89,6 +91,8 @@ export async function loadStation(){
       camera.aspect=w/h
       camera.updateProjectionMatrix()
     }
+    stars.visible=canvas.parentElement?.id!=='exterior'
+    stars.material.uniforms.pixelRatio.value=renderer.getPixelRatio()
     updateShadows(camera.position.length())
     renderer.render(scene,camera)
   }
