@@ -29,8 +29,10 @@ export function makeStarfield(){
       attribute float brightness;
       varying float intensity;
       void main(){
-        // Нулевой w исключает перенос камеры. Звёзды находятся за всей геометрией.
-        vec4 clip=projectionMatrix*viewMatrix*vec4(position,0.0);
+        // Условная сфера радиусом 3 км даёт слабый параллакс при движении.
+        // Перенос берём из матрицы камеры, поэтому в покое фон не дрейфует.
+        const float visualRadius=3000.0;
+        vec4 clip=projectionMatrix*viewMatrix*vec4(position,1.0/visualRadius);
         gl_Position=clip.xyww;
         gl_PointSize=(2.0+2.6*brightness)*pixelRatio;
         intensity=0.32+0.65*brightness;
