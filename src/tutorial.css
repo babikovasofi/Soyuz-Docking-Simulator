@@ -47,3 +47,8 @@ dialog[data-panel=rules]{width:min(760px,94vw)}
 @media(max-height:500px),(max-width:640px){
   .tut-keys{font-size:clamp(13px,2.9vw,17px);line-height:1.42}
 }
+@media(max-height:300px){
+  .tut-keys{font-size:clamp(13px,5.6dvh,16px);line-height:1.28}
+  .tut-slide{padding:2px 0}
+  .tut{padding-bottom:9px}
+}

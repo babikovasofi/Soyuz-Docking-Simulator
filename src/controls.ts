@@ -1,8 +1,7 @@
-import {initTutorial,resetTutorial} from './tutorial'
+import {initTutorial} from './tutorial'
 
 const dialog = document.querySelector<HTMLDialogElement>('dialog')!
 function openTutorial(){
-  resetTutorial()
   dialog.showModal()
   document.querySelector<HTMLElement>('.tut')!.focus({preventScroll:true})
 }

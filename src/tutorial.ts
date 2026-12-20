@@ -1,5 +1,5 @@
 // Пошаговое обучение: листание кнопками, клавиатурой и свайпом.
-let resetToStart: (() => void) | undefined
+const progressKey = 'soyuz.tutorial.slide'
 
 export function initTutorial() {
   const dialog = document.querySelector<HTMLDialogElement>('dialog')!
@@ -11,6 +11,12 @@ export function initTutorial() {
   const next = document.querySelector<HTMLButtonElement>('#tut-next')!
   const stage = document.querySelector<HTMLElement>('#tut-stage')!
   let index = 0
+  try {
+    const saved = localStorage.getItem(progressKey)
+    index = Math.max(0, slides.findIndex(slide => slide.dataset.title === saved))
+  } catch {
+    // Без доступа к хранилищу шаг сохраняется до перезагрузки страницы.
+  }
 
   slides.forEach((slide, i) => {
     const dot = document.createElement('button')
@@ -36,10 +42,11 @@ export function initTutorial() {
     if (target === index) return
     index = target
     render()
-  }
-  resetToStart = () => {
-    index = 0
-    render()
+    try {
+      localStorage.setItem(progressKey, slides[index].dataset.title!)
+    } catch {
+      // Запрет записи не должен мешать листанию.
+    }
   }
 
   prev.addEventListener('click', () => go(index - 1))
@@ -68,8 +75,4 @@ export function initTutorial() {
   })
   stage.addEventListener('pointercancel', () => { touch = undefined })
   render()
-}
-
-export function resetTutorial() {
-  resetToStart?.()
 }
