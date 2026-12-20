@@ -21,13 +21,13 @@ async function download(){
   report('Загрузка МКС…')
   const response=await fetch(url)
   if(!response.ok) throw new Error(`МКС: HTTP ${response.status}`)
-  const size=Number(response.headers.get('content-length'))
-  if(!response.body || !size || response.headers.has('content-encoding')) return response.blob()
+  const size=packed?__STATION_BYTES__:Number(response.headers.get('content-length'))
+  if(!response.body || !size || (!packed && response.headers.has('content-encoding'))) return response.blob()
   let received=0
   const stream=response.body.pipeThrough(new TransformStream<Uint8Array,Uint8Array>({
     transform(chunk,controller){
       received+=chunk.byteLength
-      report(`Загрузка МКС… ${Math.floor(100*received/size)}%`)
+      report(`Загрузка МКС… ${Math.min(100,Math.floor(100*received/size))}%`)
       controller.enqueue(chunk)
     }
   }))

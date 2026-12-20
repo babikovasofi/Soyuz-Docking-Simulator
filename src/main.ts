@@ -90,9 +90,9 @@ function applyMotion(){
 reduced.addEventListener('change',applyMotion)
 applyMotion()
 
-pivot.add(await makeSoyuz())
-update()
-
-// Сначала показываем заставку. В режиме экономии трафика ждём нажатия.
+// Сначала запрашиваем текстуру заставки. При экономии трафика ждём нажатия.
+const titleShip=makeSoyuz()
 const connection=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection
-if(!station && !connection?.saveData) preloadStation()
+if(!connection?.saveData) preloadStation()
+pivot.add(await titleShip)
+update()
