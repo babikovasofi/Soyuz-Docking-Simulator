@@ -1,5 +1,5 @@
-import {flightSound,setScene} from './sound'
-import {instruments} from './instruments'
+import {flightSound,setScene,telemetryRadio} from './sound'
+import {bearing,instruments} from './instruments'
 import {makeGrips} from './grips'
 import * as T from 'three'
 import {Flight,deflection} from './flight'
@@ -44,6 +44,11 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void,onFinish:(f:Fligh
   function active(){
     return !screen.hidden && !screen.matches('.waiting,.entering') && !document.hidden && screen.clientWidth>0 && !document.querySelector('dialog[open]')
   }
+  // Когда корабль неподвижен, отрисовка спит, но связь с ЦУПом остаётся.
+  const mark=new T.Vector3()
+  window.setInterval(()=>{
+    if(active() && !flight.stop) telemetryRadio(flight,bearing(camera,mark))
+  },200)
   function advance(){
     const now=performance.now()
     if(last && active() && !flight.stop) flight.advance((now-last)/1000)

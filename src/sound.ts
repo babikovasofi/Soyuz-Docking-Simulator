@@ -1,14 +1,14 @@
+import {RadioCalls} from './radio'
 import type { Flight } from './flight'
 
 const button=document.querySelector<HTMLButtonElement>('#sound')!
 const dialog=document.querySelector('dialog')!
-const steps=[100,50,20,10,5,2]
+const calls=new RadioCalls()
 const clips=new Map<string,Promise<AudioBuffer>>()
 let context:AudioContext | undefined
 let muted=false
 let scene:'home'|'intro'|'flight'|'end'='home'
 let phase:Flight['phase']='approach'
-let step=0
 let generation=0
 let radio:AudioBufferSourceNode | undefined
 let latch:AudioBufferSourceNode | undefined
@@ -146,10 +146,10 @@ export function setScene(next:typeof scene){
   }
   if(next==='flight'){
     phase='approach'
-    step=0
+    calls.reset(context?.currentTime??0)
     say('start')
     if(context && !muted){
-      for(const name of [...steps.map(d=>'d'+d),'latch','contact','confirmed']) void load(name).catch(()=>{})
+      for(const name of ['d140','outside','visible','latch','contact','confirmed']) void load(name).catch(()=>{})
     }
   }
 }
@@ -179,7 +179,10 @@ export function flightSound(f:Flight){
     }
     return
   }
-  if(phase!=='approach' || step===steps.length || f.tip.z>steps[step]) return
-  while(step<steps.length && f.tip.z<=steps[step]) step++
-  if(!radio && f.tipSpeed.z<0) say(`d${steps[step-1]}`)
+}
+
+export function telemetryRadio(f:Flight,mark:{x:number,y:number,outside:boolean}){
+  if(scene!=='flight' || !context || context.state!=='running' || muted) return
+  const name=calls.update(f,mark,context.currentTime,!!radio)
+  if(name) say(name)
 }
