@@ -122,6 +122,11 @@ main:before{content:"";position:absolute;inset:0 0 42%;background:url(/stars.png
   padding:6px 10px;color:#0c1b2c;background:#ffffffa8;border-radius:10px;
   font:600 13px Arial,sans-serif;text-decoration:none;
 }
+.effective{
+  left:auto;right:max(var(--corner-gap),env(safe-area-inset-right));
+  color:#ffffffdb;background:transparent;text-shadow:0 1px 4px #00132acc;
+}
+.effective:is(:hover,:focus-visible){color:white}
 .source:hover{text-decoration:underline}
 .trail{width:clamp(46px,5vw,78px);margin:0 2em;color:#173652;opacity:calc(1 - var(--progress,0) * 1.5);transition:opacity .28s,filter .28s;filter:blur(calc(var(--progress,0) * 5px))}
 #start{
