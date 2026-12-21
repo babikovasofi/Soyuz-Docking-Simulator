@@ -1,3 +1,5 @@
+import {initAnalytics} from './analytics'
+import {text} from './locale.ts'
 import {setScene} from './sound'
 import './cockpit.css'
 import './tutorial.css'
@@ -19,6 +21,7 @@ scene.add(light, new T.HemisphereLight(0xe2edff,0xf3f7ff,3.0))
 const pivot = new T.Group()
 scene.add(pivot)
 const approach = document.querySelector<HTMLElement>('#approach')!
+initAnalytics()
 const home = [...document.querySelectorAll<HTMLElement>('main > :not(#approach)')]
 const status = document.querySelector<HTMLElement>('#status')!
 let station: ReturnType<typeof import('./station').loadStation> | undefined
@@ -47,7 +50,7 @@ document.addEventListener('approach',async ()=>{
     watchStationLoad()
     console.error(error)
     station = undefined
-    status.textContent = 'МКС не загрузилась. Обновите страницу и повторите попытку.'
+    status.textContent = text('МКС не загрузилась. Обновите страницу и повторите попытку.','Unable to load the ISS. Reload the page and try again.')
   }
 })
 function leave(){

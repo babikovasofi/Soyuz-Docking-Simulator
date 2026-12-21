@@ -24,9 +24,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node --test tests/flight.test.mjs
+      - run: node --test tests/*.test.mjs
       # Сайт публикуется в корне собственного домена soyuzdock.ru.
       - run: npm run build
+        env:
+          VITE_YM_ID: ${{ vars.VITE_YM_ID }}
+          VITE_GA_ID: ${{ vars.VITE_GA_ID }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

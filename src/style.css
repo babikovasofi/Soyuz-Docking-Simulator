@@ -155,3 +155,23 @@ nav.holding::before{transition:opacity .09s linear,mask-position .09s linear}
 #sound[aria-pressed=false] .waves,#sound[aria-pressed=true] .mute{display:none}
 @media(max-height:550px),(max-width:760px){:root{--icon-size:38px}#sound{top:1%}}
 @media(orientation:portrait) and (max-width:1024px){#sound{display:none}}
+.language{
+  position:absolute;z-index:3;top:3%;left:3%;width:var(--icon-size);height:var(--icon-size);
+  display:grid;place-items:center;box-shadow:var(--glass-edge);border-radius:28%;
+  background:var(--glass-sheen),#0b17264d;color:white;font:600 14px Arial;text-decoration:none;
+}
+main:has(#approach:not([hidden])) .language{display:none}
+@media(max-height:550px),(max-width:760px){.language{top:1%}}
+.privacy{position:absolute;z-index:3;top:3%;left:calc(3% + var(--icon-size) + 10px);min-height:var(--icon-size);padding:0 10px;font-size:13px}
+.consent:not([hidden]){
+  position:absolute;z-index:4;left:50%;top:3%;transform:translateX(-50%);width:min(490px,64vw);
+  background:#101f30f5;color:white;border:1px solid #ffffff50;border-radius:20px;
+  padding:15px;font:15px/1.35 Arial;box-shadow:0 5px 25px #0006;
+}
+.consent a{color:#c6e7ff;display:block;margin:4px 0}
+.consent button{display:inline-flex;background:#fff2;font-size:14px;padding:8px 14px;margin:4px 8px 0 0}
+@media(max-height:500px),(max-width:760px){
+  .privacy{top:1%}
+  .consent:not([hidden]){width:85vw;top:50%;transform:translate(-50%,-50%);max-height:92dvh;overflow:auto}
+}
+html:lang(en) h1{mask-image:url(/soyuz-en.svg)}

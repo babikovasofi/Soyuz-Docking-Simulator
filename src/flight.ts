@@ -1,3 +1,4 @@
+import {text} from './locale.ts'
 import { Euler, Quaternion, Vector3, MathUtils } from 'three'
 
 // Команды в осях корпуса. Прибор смотрит вдоль −Z.
@@ -48,12 +49,17 @@ export class Flight {
     const angle=MathUtils.radToDeg(this.attitude.angleTo(this.aligned))
     // Учебные пределы, не паспортные допуски ССВП.
     const rate=MathUtils.radToDeg(this.angular.length())
-    const fmt=(n:number,digits=2)=>n.toFixed(digits).replace('.',',')
-    if(miss>.28) this.fail('Штанга прошла мимо конуса',`Смещение ${fmt(miss)} м. Левой ручкой сведи X и Y к нулю, затем погаси дрейф встречной тягой.`)
-    else if(closing>.15+1e-8) this.fail('Слишком быстрое сближение',`Скорость касания — ${fmt(closing,3)} м/с. Предел — 0,15 м/с. Начни тормозить раньше кнопкой «−» или клавишей Q.`)
-    else if(angle>4) this.fail('Корабль не выровнен',`Отклонение ${fmt(angle,1)}°. Правой ручкой сведи тангаж и рыскание к нулю. Убери крен кнопками ↶ и ↷.`)
-    else if(rate>.5) this.fail('Корабль ещё вращался',`При касании ${fmt(rate,2)}°/с. Отпусти правую ручку раньше и дождись остановки вращения.`)
-    else if(drift>.03) this.fail('Боковой снос',`Снос ${fmt(drift,3)} м/с. Дай встречную тягу левой ручкой и снизь снос до 0,03 м/с или меньше.`)
+    const fmt=(n:number,digits=2)=>n.toFixed(digits).replace('.',text(',','.'))
+    if(miss>.28) this.fail(text('Штанга прошла мимо конуса','Probe missed the cone'),text(`Смещение ${fmt(miss)} м. Левой ручкой сведи X и Y к нулю, затем погаси дрейф встречной тягой.`,
+      `Offset: ${fmt(miss)} m. Zero X and Y with the left stick, then use opposite thrust to stop the drift.`))
+    else if(closing>.15+1e-8) this.fail(text('Слишком быстрое сближение','Approach too fast'),text(`Скорость касания — ${fmt(closing,3)} м/с. Предел — 0,15 м/с. Начни тормозить раньше кнопкой «−» или клавишей Q.`,
+      `Contact speed: ${fmt(closing,3)} m/s. Limit: 0.15 m/s. Brake earlier with − or Q.`))
+    else if(angle>4) this.fail(text('Корабль не выровнен','Misaligned spacecraft'),text(`Отклонение ${fmt(angle,1)}°. Правой ручкой сведи тангаж и рыскание к нулю. Убери крен кнопками ↶ и ↷.`,
+      `Error: ${fmt(angle,1)}°. Use the right stick to zero pitch and yaw. Correct roll with ↶ and ↷.`))
+    else if(rate>.5) this.fail(text('Корабль ещё вращался','Still rotating'),text(`При касании ${fmt(rate,2)}°/с. Отпусти правую ручку раньше и дождись остановки вращения.`,
+      `Rotation at contact: ${fmt(rate,2)}°/s. Release the right stick earlier and wait for rotation to stop.`))
+    else if(drift>.03) this.fail(text('Боковой снос','Lateral drift'),text(`Снос ${fmt(drift,3)} м/с. Дай встречную тягу левой ручкой и снизь снос до 0,03 м/с или меньше.`,
+      `Drift: ${fmt(drift,3)} m/s. Apply opposite thrust with the left stick to reduce drift to 0.03 m/s or less.`))
     else {
       this.phase='capture'
       this.capturePosition.copy(this.position)
@@ -71,12 +77,12 @@ export class Flight {
     this.measure()
     if(this.captureTime>=latchTime){
       this.phase='docked'
-      this.stop='Стыковка завершена'
+      this.stop=text('Стыковка завершена','Docking complete')
     }
   }
 
   get message(){
-    if(this.phase==='capture') return this.captureTime<.6?'Захват':'Стягивание'
+    if(this.phase==='capture') return this.captureTime<.6?text('Захват','Capture'):text('Стягивание','Retracting probe')
     return this.stop
   }
 
@@ -129,7 +135,8 @@ export class Flight {
       this.velocity.addScaledVector(acceleration,dt)
       this.measure()
       if(this.tip.z<=0 && this.tipSpeed.z<0) this.contact()
-      else if(this.position.length()>300) this.fail('Корабль удалился от МКС','До станции больше 300 м. Начни заново и проверь направление тяги.')
+      else if(this.position.length()>300) this.fail(text('Корабль удалился от МКС','Out of range'),text('До станции больше 300 м. Начни заново и проверь направление тяги.',
+      `Over 300 m from the ISS. Restart and check the thrust direction.`))
     }
   }
 }

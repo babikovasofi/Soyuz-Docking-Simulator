@@ -10,5 +10,5 @@ export default defineConfig({
   optimizeDeps: { include: ["three/addons/geometries/RoundedBoxGeometry.js"] },
   server: { host: '127.0.0.1', port: 5173, strictPort: true },
   preview: { host: '127.0.0.1', port: 4173, strictPort: true },
-  build: { target: 'es2022', chunkSizeWarningLimit: 900 },
+  build: { rollupOptions: { input: ['index.html', 'en/index.html'] }, target: 'es2022', chunkSizeWarningLimit: 900 },
 });

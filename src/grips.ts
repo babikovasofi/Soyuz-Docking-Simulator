@@ -1,3 +1,4 @@
+import {text} from './locale.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
@@ -76,7 +77,7 @@ export function makeGrips(sticks:HTMLElement[]){
     ink.font='bold 80px Arial'
     ink.textAlign='center'
     ink.fillStyle='#f1f3e7'
-    ink.fillText(i===0?'РУД':'РУО',128,75)
+    ink.fillText(i===0?text('РУД','TRANS'):text('РУО','ROT'),128,75,240)
     texture.needsUpdate=true
     renderer.render(scene,camera)
     displays[i].clearRect(0,0,512,512)
