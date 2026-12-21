@@ -35,12 +35,13 @@ test('Оператор видит положение мишени и докла�
   const {f,at,calls}=flight()
   assert.equal(at(4),undefined)
   assert.equal(at(5),'visible')
-  assert.equal(at(14),'right')
+  assert.equal(at(14),undefined)
+  assert.equal(at(16),'right')
   f.velocity.z=-.27
-  assert.equal(at(24),'v3')
+  assert.equal(at(28),'v3')
   f.velocity.z=.12
-  assert.equal(at(34),'away')
-  assert.equal(calls.update(f,{...mark,y:-40},44,false),'up')
+  assert.equal(at(40),'away')
+  assert.equal(calls.update(f,{...mark,y:-40},52,false),'up')
 })
 
 test('Занятый канал не накапливает доклады. При захвате канал свободен для экипажа',()=>{
@@ -49,9 +50,11 @@ test('Занятый канал не накапливает доклады. Пр
   f.tip.z=140
   assert.equal(at(10,true),undefined)
   f.tip.z=130
-  assert.equal(at(14),'d130')
+  assert.equal(at(14),'visible')
+  f.tip.z=120
+  assert.equal(at(19),'d120')
   f.tip.z=5
-  assert.equal(at(19),'brake')
+  assert.equal(at(23),'brake')
   f.phase='capture'
   assert.equal(at(30),undefined)
 })

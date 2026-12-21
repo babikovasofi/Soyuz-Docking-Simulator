@@ -1,6 +1,6 @@
 import type {Flight} from './flight'
 
-export const distances=[140,130,120,110,100,90,80,70,60,50,40,30,20,15,12,10,8,6,5,4,3,2,1]
+export const distances=[140,120,100,80,60,50,40,30,20,15,10,8,6,5,3,2,1]
 
 type Mark={x:number,y:number,outside:boolean}
 
@@ -60,7 +60,7 @@ export class RadioCalls {
     }
     if(this.step>before && f.tipSpeed.z<0) return report('d'+distances[this.step-1],3)
     if(d<1 && speed>0 && !this.last.has('final')) return report('final',5)
-    if(now<this.next+3 && this.previous) return
+    if(now<this.next+6 && this.previous) return
     if(!mark.outside && !this.visible){
       this.visible=true
       return report('visible',5)
@@ -75,7 +75,7 @@ export class RadioCalls {
     if(speed>.01) choices.push('closing')
     choices.push('manual','monitor')
     for(const name of choices){
-      const cooldown=name==='manual'||name==='monitor'?65:30
+      const cooldown=name==='manual'||name==='monitor'?90:40
       if(name!==this.previous && ready(name,cooldown)) return report(name,6)
     }
   }
