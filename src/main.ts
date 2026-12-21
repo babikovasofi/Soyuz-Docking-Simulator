@@ -1,4 +1,3 @@
-import {text} from './locale.ts'
 import {setScene} from './sound'
 import './cockpit.css'
 import './tutorial.css'
@@ -48,7 +47,7 @@ document.addEventListener('approach',async ()=>{
     watchStationLoad()
     console.error(error)
     station = undefined
-    status.textContent = text('МКС не загрузилась. Обновите страницу и повторите попытку.','Unable to load the ISS. Reload the page and try again.')
+    status.textContent = 'МКС не загрузилась. Обновите страницу и повторите попытку.'
   }
 })
 function leave(){

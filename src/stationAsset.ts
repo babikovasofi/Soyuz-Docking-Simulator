@@ -1,11 +1,9 @@
-import {text} from './locale.ts'
 import packedUrl from './station.bin?url'
 
 const packed = typeof DecompressionStream !== 'undefined'
 const url = packed ? packedUrl : `${import.meta.env.BASE_URL}station.glb`
 let pending: ReturnType<typeof prepare> | undefined
-const loading=text('Загрузка МКС…','Loading ISS…')
-let message = loading
+let message = 'Загрузка МКС…'
 let listener: ((text:string)=>void) | undefined
 
 function report(text:string){
@@ -20,7 +18,7 @@ export function watchStationLoad(update?: (text:string)=>void){
 }
 
 async function download(){
-  report(loading)
+  report('Загрузка МКС…')
   const response=await fetch(url)
   if(!response.ok) throw new Error(`МКС: HTTP ${response.status}`)
   const size=packed?__STATION_BYTES__:Number(response.headers.get('content-length'))
@@ -29,7 +27,7 @@ async function download(){
   const stream=response.body.pipeThrough(new TransformStream<Uint8Array,Uint8Array>({
     transform(chunk,controller){
       received+=chunk.byteLength
-      report(`${loading} ${Math.min(100,Math.floor(100*received/size))}%`)
+      report(`Загрузка МКС… ${Math.min(100,Math.floor(100*received/size))}%`)
       controller.enqueue(chunk)
     }
   }))

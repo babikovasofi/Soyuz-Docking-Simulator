@@ -1,4 +1,3 @@
-import {english,text} from './locale.ts'
 import {RadioCalls} from './radio'
 import type { Flight } from './flight'
 
@@ -21,8 +20,7 @@ let firing=false
 function load(name:string){
   const audio=context!
   if(!clips.has(name)){
-    const folder=english && !['orbit','cabin','jets','latch'].includes(name)?'en/':''
-    const request=fetch(`${import.meta.env.BASE_URL}audio/${folder}${name}.mp3?v=2`)
+    const request=fetch(`${import.meta.env.BASE_URL}audio/${name}.mp3?v=2`)
       .then(response=>{
         if(!response.ok) throw Error(name)
         return response.arrayBuffer()
@@ -92,7 +90,7 @@ function background(){
 function updateSoundButton(){
   const playing=!muted && context?.state==='running'
   button.setAttribute('aria-pressed',String(playing))
-  button.title=playing?text('Выключить звук','Mute sound'):text('Включить звук','Enable sound')
+  button.title=playing?'Выключить звук':'Включить звук'
 }
 
 // В Safari стандартный режим auto может заглушать Web Audio на телефоне.

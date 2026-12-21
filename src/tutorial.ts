@@ -1,6 +1,5 @@
-import {text} from './locale.ts'
 // Пошаговое обучение: листание кнопками, клавиатурой и свайпом.
-const progressKey = text('soyuz.tutorial.slide','soyuz.tutorial.slide.en')
+const progressKey = 'soyuz.tutorial.slide'
 
 export function initTutorial() {
   const dialog = document.querySelector<HTMLDialogElement>('dialog')!
@@ -23,7 +22,7 @@ export function initTutorial() {
     const dot = document.createElement('button')
     dot.type = 'button'
     dot.className = 'tut-dot'
-    dot.setAttribute('aria-label', `${text('Шаг','Step')} ${i + 1}: ${slide.dataset.title ?? ''}`)
+    dot.setAttribute('aria-label', `Шаг ${i + 1}: ${slide.dataset.title ?? ''}`)
     dot.addEventListener('click', () => go(i))
     dots.append(dot)
   })
@@ -35,8 +34,8 @@ export function initTutorial() {
     if (index === 0 && document.activeElement === prev) next.focus({preventScroll:true})
     prev.hidden = index === 0
     const last = index === slides.length - 1
-    next.textContent = last ? text('Понятно','Got it') : text('Далее →','Next →')
-    next.setAttribute('aria-label', last ? text('Закрыть обучение','Close tutorial') : text('Следующий шаг','Next step'))
+    next.textContent = last ? 'Понятно' : 'Далее →'
+    next.setAttribute('aria-label', last ? 'Закрыть обучение' : 'Следующий шаг')
     stage.scrollTop = 0
   }
   function go(i: number) {
