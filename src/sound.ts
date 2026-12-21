@@ -86,6 +86,12 @@ function background(){
   }
 }
 
+function updateSoundButton(){
+  const playing=!muted && context?.state==='running'
+  button.setAttribute('aria-pressed',String(playing))
+  button.title=playing?'Выключить звук':'Включить звук'
+}
+
 function pause(){
   if(!context) return
   if(document.hidden || dialog.open || muted) void context.suspend().catch(()=>{})
@@ -96,15 +102,15 @@ function enable(){
   if(muted || !window.AudioContext) return
   if(!context){
     try { context=new AudioContext() } catch { return }
+    context.onstatechange=updateSoundButton
   }
   pause()
   background()
-  button.setAttribute('aria-pressed','true')
-  button.title='Выключить звук'
+  updateSoundButton()
 }
 
 button.onclick=()=>{
-  if(!context || muted){
+  if(!context || muted || context.state!=='running'){
     muted=false
     enable()
     clickSound()
@@ -114,16 +120,17 @@ button.onclick=()=>{
     interrupt()
     latch?.stop()
     pause()
-    button.setAttribute('aria-pressed','false')
-    button.title='Включить звук'
+    updateSoundButton()
   }
 }
 document.addEventListener('visibilitychange',pause)
 new MutationObserver(pause).observe(dialog,{attributes:true,attributeFilter:['open']})
 // Браузер разрешает запуск музыки после действия пользователя.
-for(const event of ['pointerdown','keydown']){
+for(const event of ['pointerdown','pointerup','keydown']){
   document.addEventListener(event,e=>{
-    if(!context && !button.contains(e.target as Node)) enable()
+    if(button.contains(e.target as Node) || dialog.open || muted) return
+    if(!context) enable()
+    else if(context.state!=='running') pause()
   },true)
 }
 
