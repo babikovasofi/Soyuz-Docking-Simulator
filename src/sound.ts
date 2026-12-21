@@ -6,6 +6,7 @@ const dialog=document.querySelector('dialog')!
 const calls=new RadioCalls()
 const clips=new Map<string,Promise<AudioBuffer>>()
 let context:AudioContext | undefined
+let flightBus:GainNode | undefined
 let muted=false
 let scene:'home'|'intro'|'flight'|'end'='home'
 let phase:Flight['phase']='approach'
@@ -37,7 +38,7 @@ function play(buffer:AudioBuffer,volume:number,repeat=false){
   gain.gain.value=volume
   source.buffer=buffer
   source.loop=repeat
-  source.connect(gain).connect(audio.destination)
+  source.connect(gain).connect(flightBus!)
   source.start()
   return {source,gain}
 }
@@ -92,16 +93,34 @@ function updateSoundButton(){
   button.title=playing?'Выключить звук':'Включить звук'
 }
 
+// В Safari стандартный режим auto может заглушать Web Audio на телефоне.
+function playbackSession(){
+  const session=(navigator as Navigator & {audioSession?:{type:string}}).audioSession
+  try {
+    if(session && session.type==='auto') session.type='playback'
+  } catch {
+    // Без Audio Session API продолжаем использовать обычный Web Audio.
+  }
+}
+
 function pause(){
   if(!context) return
-  if(document.hidden || dialog.open || muted) void context.suspend().catch(()=>{})
-  else void context.resume().catch(()=>{})
+  if(document.hidden || muted){
+    void context.suspend().catch(updateSoundButton)
+    return
+  }
+  // Меню и полёт делят один аудиовыход. В обучении слышны только кнопки.
+  level(flightBus,dialog.open?0:1,.01)
+  if(context.state!=='running') void context.resume().catch(updateSoundButton)
 }
 
 function enable(){
-  if(muted || !window.AudioContext) return
+  if(muted || document.hidden || !window.AudioContext) return
+  playbackSession()
   if(!context){
     try { context=new AudioContext() } catch { return }
+    flightBus=context.createGain()
+    flightBus.connect(context.destination)
     context.onstatechange=updateSoundButton
   }
   pause()
@@ -124,13 +143,15 @@ button.onclick=()=>{
   }
 }
 document.addEventListener('visibilitychange',pause)
+window.addEventListener('pageshow',pause)
+window.addEventListener('focus',pause)
 new MutationObserver(pause).observe(dialog,{attributes:true,attributeFilter:['open']})
 // Браузер разрешает запуск музыки после действия пользователя.
-for(const event of ['pointerdown','pointerup','keydown']){
+for(const event of ['pointerdown','pointerup','touchend','keydown']){
   document.addEventListener(event,e=>{
-    if(button.contains(e.target as Node) || dialog.open || muted) return
+    if(button.contains(e.target as Node) || muted) return
     if(!context) enable()
-    else if(context.state!=='running') pause()
+    else if(context.state!=='running') enable()
   },true)
 }
 
@@ -196,17 +217,10 @@ export function telemetryRadio(f:Flight,mark:{x:number,y:number,outside:boolean}
   if(name) say(name)
 }
 
-// Звук интерфейса работает и тогда, когда обучение ставит полёт на паузу.
-let ui:AudioContext | undefined
 let slide:{tone:OscillatorNode,gain:GainNode} | undefined
 
 function uiAudio(){
-  if(muted || document.hidden || !window.AudioContext) return
-  try {
-    ui ??= new AudioContext()
-    if(ui.state==='suspended') void ui.resume().catch(()=>{})
-    return ui
-  } catch { return }
+  if(!muted && !document.hidden) return context
 }
 
 function clickSound(){
@@ -248,8 +262,8 @@ export function slideSound(progress:number){
 }
 
 export function stopSlide(){
-  if(!slide || !ui) return
-  const t=ui.currentTime
+  if(!slide || !context) return
+  const t=context.currentTime
   slide.gain.gain.cancelScheduledValues(t)
   slide.gain.gain.setTargetAtTime(0,t,.015)
   slide.tone.stop(t+.09)
