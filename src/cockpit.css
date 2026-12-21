@@ -19,9 +19,9 @@
   touch-action:none;
 }
 #approach button:is(.down,:active){background:#b3f3eb52;box-shadow:inset 0 4px 8px #08212699;transform:translateY(2px)}
-.top-left{position:absolute;top:3%;left:3%;z-index:4;display:flex;gap:10px;--size:50px}
+.top-left{position:absolute;top:3%;left:3%;z-index:4;display:flex;gap:10px}
 #approach .top-left :is(#reset,#help){
-  width:var(--size);height:var(--size);min-height:0;padding:0;border-radius:28%;
+  width:var(--icon-size);height:var(--icon-size);min-height:0;padding:0;border-radius:28%;
 }
 .top-left svg{width:55%;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .instrument,#status{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%)}
@@ -66,7 +66,7 @@
 .moving{cursor:grabbing}
 @media(max-height:550px),(max-width:760px){
   .console{top:16%;bottom:2%;--side:24vw}
-  .top-left{top:1%;--size:clamp(38px,13dvh,46px)}
+  .top-left{top:1%}
   .stick{width:min(70%,32dvh)}
 }
 .instrument::before{

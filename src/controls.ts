@@ -1,3 +1,4 @@
+import {slideSound,stopSlide} from './sound'
 import {initTutorial} from './tutorial'
 
 const dialog = document.querySelector<HTMLDialogElement>('dialog')!
@@ -18,6 +19,7 @@ function launch(){
   document.dispatchEvent(new Event('approach'))
 }
 function reset(){
+  stopSlide()
   drag = undefined
   track.classList.remove('holding')
   track.style.removeProperty('--progress')
@@ -37,8 +39,11 @@ start.addEventListener('pointermove', e=>{
   if(!drag || drag.id !== e.pointerId) return
   const dx = e.clientX - drag.origin
   if(Math.abs(dx)>6) moved = true
-  drag.offset = Math.max(0,Math.min(dx,drag.limit))
-  track.style.setProperty('--progress',String(drag.offset / (drag.limit || 1)))
+  const offset = Math.max(0,Math.min(dx,drag.limit))
+  const progress=offset / (drag.limit || 1)
+  if(moved && offset!==drag.offset) slideSound(progress)
+  drag.offset=offset
+  track.style.setProperty('--progress',String(progress))
   start.style.setProperty('--offset',`${drag.offset}px`)
 })
 start.addEventListener('pointerup', e=>{

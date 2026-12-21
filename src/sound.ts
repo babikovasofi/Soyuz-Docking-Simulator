@@ -107,7 +107,9 @@ button.onclick=()=>{
   if(!context || muted){
     muted=false
     enable()
+    clickSound()
   } else {
+    stopSlide()
     muted=true
     interrupt()
     latch?.stop()
@@ -186,3 +188,71 @@ export function telemetryRadio(f:Flight,mark:{x:number,y:number,outside:boolean}
   const name=calls.update(f,mark,context.currentTime,!!radio)
   if(name) say(name)
 }
+
+// Звук интерфейса работает и тогда, когда обучение ставит полёт на паузу.
+let ui:AudioContext | undefined
+let slide:{tone:OscillatorNode,gain:GainNode} | undefined
+
+function uiAudio(){
+  if(muted || document.hidden || !window.AudioContext) return
+  try {
+    ui ??= new AudioContext()
+    if(ui.state==='suspended') void ui.resume().catch(()=>{})
+    return ui
+  } catch { return }
+}
+
+function clickSound(){
+  const audio=uiAudio()
+  if(!audio) return
+  const t=audio.currentTime
+  const tone=audio.createOscillator()
+  const gain=audio.createGain()
+  tone.type='triangle'
+  tone.frequency.setValueAtTime(1160,t)
+  tone.frequency.exponentialRampToValueAtTime(310,t+.033)
+  gain.gain.setValueAtTime(0,t)
+  gain.gain.linearRampToValueAtTime(.12,t+.002)
+  gain.gain.exponentialRampToValueAtTime(.0001,t+.055)
+  tone.connect(gain).connect(audio.destination)
+  tone.start()
+  tone.stop(t+.06)
+}
+
+export function slideSound(progress:number){
+  const audio=uiAudio()
+  if(!audio) return
+  const t=audio.currentTime
+  const frequency=210*2**(progress*1.6)
+  if(!slide){
+    const tone=audio.createOscillator()
+    const gain=audio.createGain()
+    gain.gain.value=0
+    tone.frequency.value=frequency
+    tone.connect(gain).connect(audio.destination)
+    tone.start()
+    slide={tone,gain}
+  }
+  slide.tone.frequency.setTargetAtTime(frequency,t,.035)
+  const volume=slide.gain.gain
+  volume.cancelScheduledValues(t)
+  volume.setTargetAtTime(.045,t,.012)
+  volume.setTargetAtTime(0,t+.045,.045)
+}
+
+export function stopSlide(){
+  if(!slide || !ui) return
+  const t=ui.currentTime
+  slide.gain.gain.cancelScheduledValues(t)
+  slide.gain.gain.setTargetAtTime(0,t,.015)
+  slide.tone.stop(t+.09)
+  slide=undefined
+}
+
+document.addEventListener('pointerdown',e=>{
+  if(e.button===0 && e.target instanceof Element && e.target.closest('button:enabled:not(#sound)')) clickSound()
+},true)
+document.addEventListener('click',e=>{
+  // Клавиатура и экранные дикторы могут активировать кнопку без pointerdown.
+  if(e.detail===0 && e.target instanceof Element && e.target.closest('button:enabled:not(#sound)')) clickSound()
+},true)
