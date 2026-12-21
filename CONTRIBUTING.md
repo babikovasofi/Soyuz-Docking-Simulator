@@ -91,3 +91,7 @@ SessionStart передаёт Codex текущий прогресс. PreToolUse 
 На заставке и во вступлении используются общие сечения корпуса и фототекстура NASA ISS066-E-001176. Для пролёта в src/gagarin.ts достроены батареи, приборы и корма. Детали вне кадра снимка условны. Резервная модель: Soyuz MS 3D model by Space Radar (spaceradar.ai), [MIT](public/LICENSE-space-radar.txt). https://models.spaceradar.ai/soyuz-ms
 
 МКС: [NASA, ISS_stationary.glb](https://science.nasa.gov/resource/international-space-station-3d-model/). Конфигурация историческая. [Проверка сцены](docs/research/soyuz/approach.md).
+
+## Звук
+
+Музыка, шумы кабины, импульсы двигателей и механика стыковки в `public/audio` синтезированы для игры. Радиообмен — учебная реконструкция, а не стенограмма или запись полёта. Реплики записаны синтезатором Piper с голосами [Dmitri](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/dmitri/medium/MODEL_CARD) и [Denis](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/denis/medium/MODEL_CARD). В карточках голосов для обучающих наборов указана лицензия CC0. Модели голосов и записи трансляций в игру не входят.

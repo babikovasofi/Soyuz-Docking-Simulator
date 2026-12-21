@@ -1,3 +1,4 @@
+import {introRadio} from './sound'
 import { makeIntro } from './intro'
 import { pilot } from './pilot'
 import { stationLights } from './light'
@@ -154,7 +155,8 @@ export async function loadStation(){
   return (animated:boolean)=>{
     motion=animated
     const cancel=motion && cinema?cinema.play(ready):undefined
-    if(!cancel) ready()
+    if(cancel) introRadio()
+    else ready()
     return ()=>{
       dismiss()
       cancel?.()

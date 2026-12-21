@@ -1,3 +1,4 @@
+import {setScene} from './sound'
 import './cockpit.css'
 import './tutorial.css'
 import { preloadStation, watchStationLoad } from './stationAsset'
@@ -24,6 +25,7 @@ let station: ReturnType<typeof import('./station').loadStation> | undefined
 let cancelIntro:(()=>void)|undefined
 let session=0
 document.addEventListener('approach',async ()=>{
+  setScene('intro')
   const id=++session
   approach.getAnimations().forEach(animation=>animation.cancel())
   approach.classList.remove('entering')
@@ -50,6 +52,7 @@ document.addEventListener('approach',async ()=>{
 })
 function leave(){
   if(approach.hidden) return
+  setScene('home')
   session++
   watchStationLoad()
   approach.hidden = true

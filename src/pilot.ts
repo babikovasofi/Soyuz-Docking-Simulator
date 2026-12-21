@@ -1,3 +1,4 @@
+import {flightSound,setScene} from './sound'
 import {instruments} from './instruments'
 import {makeGrips} from './grips'
 import * as T from 'three'
@@ -27,6 +28,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void,onFinish:(f:Fligh
   }
 
   function paint(force=false){
+    flightSound(flight)
     if(flight.phase==='failed' || flight.phase==='docked'){
       if(!screen.classList.contains('waiting')) onFinish(flight)
       return
@@ -141,6 +143,7 @@ export function pilot(camera:T.PerspectiveCamera,draw:()=>void,onFinish:(f:Fligh
     cancelAnimationFrame(departure)
     screen.classList.remove('entering')
     flight=new Flight()
+    setScene('flight')
     clear()
     if(!reveal) return paint(true)
     screen.classList.add('entering')
