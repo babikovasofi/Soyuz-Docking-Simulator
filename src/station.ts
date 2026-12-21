@@ -1,4 +1,3 @@
-import {track} from './analytics'
 import {text} from './locale.ts'
 import {introRadio} from './sound'
 import { makeIntro } from './intro'
@@ -125,7 +124,6 @@ export async function loadStation(){
     screen.classList.add('waiting','ending')
     document.querySelector('#status')!.textContent=''
     const docked=f.phase==='docked'
-    track(docked?'docking_success':'docking_failure')
     outcome.classList.toggle('docked',docked)
     outcome.querySelector('#reason')!.textContent=docked?f.stop:text('Стыковка не состоялась','Docking failed')
     const advice=outcome.querySelector<HTMLElement>('#advice')!
