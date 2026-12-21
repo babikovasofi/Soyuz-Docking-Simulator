@@ -47,7 +47,6 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
   const screen=document.querySelector<HTMLElement>('#approach')!
   const stage=document.querySelector<HTMLElement>('#exterior')!
   const glass=canvas.parentElement!
-  const skip=document.querySelector<HTMLButtonElement>('#skip')!
   // Одинаковое время между ключевыми кадрами, с замедлением у корпуса.
   const path=new T.CatmullRomCurve3([
     new T.Vector3(1,.4,3.8),new T.Vector3(4,2,9),new T.Vector3(14,6,24),
@@ -67,15 +66,12 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
     craft.quaternion.identity()
     stage.append(canvas)
     stage.hidden=false
-    skip.hidden=false
-    skip.focus({preventScroll:true})
     exterior.visible=true
     let elapsed=0, last=0
     function finish(reveal=false){
       cancelAnimationFrame(frame)
-      skip.onclick=null
       exterior.visible=false
-      stage.hidden=skip.hidden=true
+      stage.hidden=true
       glass.prepend(canvas)
       camera.fov=15
       camera.updateProjectionMatrix()
@@ -102,7 +98,6 @@ export async function makeIntro(scene:T.Scene, canvas:HTMLCanvasElement, draw:()
       draw()
       frame=requestAnimationFrame(render)
     }
-    skip.onclick=()=>finish()
     frame=requestAnimationFrame(render)
     return ()=>{if(!stage.hidden) finish()}
   }

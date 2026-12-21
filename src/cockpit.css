@@ -203,11 +203,9 @@
 
 #approach.waiting{background:black}
 #approach.waiting::before,
-#approach.waiting > :not(#skip,#status,#exterior){visibility:hidden}
+#approach.waiting > :not(#status,#exterior){visibility:hidden}
 #exterior{position:absolute;inset:0;background:#03060a url(/stars.png) center/cover}
 #exterior::after{content:"";position:absolute;inset:0;z-index:3;box-shadow:inset 0 0 16vmin #0009;pointer-events:none}
-#skip{position:absolute;right:3%;bottom:5%;z-index:4}
-#skip[hidden]{display:none}
 
 .target{stroke:#76ff96;stroke-width:1.05;filter:drop-shadow(0 0 1px #25ff78)}
 .display table{table-layout:fixed}
@@ -226,17 +224,17 @@
 #errorLine{stroke-width:.9}
 #approach.entering .console{pointer-events:none}
 
-#approach :is(#help,#reset,#skip,#retry){
+#approach :is(#help,#reset,#retry){
   color:white;font-weight:600;text-shadow:0 1px 3px #0009;
   border:1px solid #ffffff85;border-radius:15px;
   background:var(--glass-sheen),#0b142349;
   backdrop-filter:blur(14px) saturate(165%);-webkit-backdrop-filter:blur(14px) saturate(165%);
   box-shadow:var(--glass-edge);
 }
-#approach :is(#help,#reset,#skip,#retry):is(:hover,:focus-visible){
+#approach :is(#help,#reset,#retry):is(:hover,:focus-visible){
   background:var(--glass-sheen),#ffffff22;
 }
-#approach :is(#help,#reset,#skip,#retry):active{
+#approach :is(#help,#reset,#retry):active{
   box-shadow:inset 0 2px 6px #0006;transform:translateY(1px);
 }
 #approach.ending{
