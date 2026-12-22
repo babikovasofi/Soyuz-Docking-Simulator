@@ -12,6 +12,8 @@ export function deflection(pixels:number,width:number){
 
 const reach=3
 const latchTime=3.5
+// Учебная оценка для разгона и торможения по каждой оси, не паспортное значение МС.
+const angularAcceleration=MathUtils.degToRad(1.2)
 export class Flight {
   // position — положение условной осевой точки при соосном корабле.
   readonly tip=new Vector3()
@@ -114,7 +116,7 @@ export class Flight {
         continue
       }
       for(const key of ['x','y','z'] as const){
-        const limit=MathUtils.degToRad(4)*dt
+        const limit=angularAcceleration*dt
         const delta=this.rate(this.ruo[key])-this.angular[key]
         this.angular[key]+=MathUtils.clamp(delta,-limit,limit)
       }

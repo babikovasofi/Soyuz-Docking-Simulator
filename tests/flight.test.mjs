@@ -25,16 +25,32 @@ test('РУО: удержание, плавное торможение и ста�
     const f=new Flight()
     const origin=f.attitude.clone()
     f.ruo[key]=1
-    f.advance(1)
+    f.advance(2.1)
     assert.ok(Math.abs(f.angular[key]*180/Math.PI-2.4)<1e-8)
     f.ruo[key]=0
     f.advance(.1)
     assert.ok(f.angular[key]>0)
-    f.advance(1)
+    f.advance(2)
     assert.equal(f.angular[key],0)
     const stop=f.attitude.clone()
     f.advance(5)
     assert.ok(f.attitude.angleTo(stop)<1e-6 && origin.angleTo(stop)>.02)
+  }
+})
+test('РУО: после полного хода игровой ручки корабль доворачивает и останавливается без сноса',()=>{
+  for(const axis of ['x','y','z']) for(const sign of [-1,1]){
+    const f=new Flight()
+    f.ruo[axis]=sign*.74
+    f.advance(2)
+    const release=f.attitude.clone()
+    f.ruo[axis]=0
+    f.advance(.8)
+    assert.ok(f.angular[axis]*sign>0)
+    f.advance(.06)
+    assert.equal(f.angular[axis],0)
+    const degrees=release.angleTo(f.attitude)*180/Math.PI
+    assert.ok(degrees>.41 && degrees<.44)
+    assert.equal(f.velocity.lengthSq(),0)
   }
 })
 test('После поворота тяга направлена вдоль носа, дрейф не поворачивается',()=>{
@@ -118,7 +134,8 @@ test('Полный заход со 150 м с ручными коррекциям
     f.ruo[axis]=Math.sign(angle)*.7
     f.advance(Math.abs(angle)*180/Math.PI/.8)
     f.ruo[axis]=0
-    f.advance(.5)
+    f.advance(.7)
+    assert.equal(f.angular[axis],0)
   }
   for(const axis of ['x','y']){
     const direction=-Math.sign(f.position[axis])
