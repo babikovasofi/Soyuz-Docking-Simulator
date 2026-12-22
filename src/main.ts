@@ -1,3 +1,4 @@
+import './views'
 import {setScene} from './sound'
 import './cockpit.css'
 import './tutorial.css'

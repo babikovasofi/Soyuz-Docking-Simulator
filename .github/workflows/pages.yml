@@ -27,6 +27,8 @@ jobs:
       - run: node --test tests/*.test.mjs
       # Сайт публикуется в корне собственного домена soyuzdock.ru.
       - run: npm run build
+        env:
+          VITE_VIEW_ENDPOINT: ${{ vars.VITE_VIEW_ENDPOINT }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
