@@ -94,7 +94,7 @@ SessionStart передаёт Codex текущий прогресс. PreToolUse 
 
 ## Звук
 
-Музыка, шумы кабины, импульсы двигателей и механика стыковки в `public/audio` синтезированы для игры. Радиообмен — учебная реконструкция, а не стенограмма или запись полёта. Реплики записаны синтезатором Piper с голосами [Dmitri](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/dmitri/medium/MODEL_CARD) и [Denis](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/denis/medium/MODEL_CARD). В карточках голосов для обучающих наборов указана лицензия CC0. Модели голосов и записи трансляций в игру не входят.
+Музыка, шумы кабины, импульсы двигателей и механика стыковки в `public/audio` синтезированы для игры. Радиообмен — учебная реконструкция, а не стенограмма или запись полёта. Голос ЦУПа синтезирован в Piper с помощью модели [Dmitri](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/dmitri/medium/MODEL_CARD). Набор данных для обучения указан в карточке как CC0. Для 19 реплик командира использован голос Dima из [Kokoro-RU](https://huggingface.co/zaakirio/kokoro-ru/tree/d649c57b239b18c4c384378127cbf01dba039bc1) (веса OpenRAIL). Готовые записи воспроизводятся локально, без запросов к сервисам синтеза. Модели голосов и записи трансляций в игру не входят.
 
 ## Счётчик открытий
 
