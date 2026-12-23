@@ -21,7 +21,7 @@ let firing=false
 function load(name:string){
   const audio=context!
   if(!clips.has(name)){
-    const request=fetch(`${import.meta.env.BASE_URL}audio/${name}.mp3?v=4`)
+    const request=fetch(`${import.meta.env.BASE_URL}audio/${name}.mp3?v=5`)
       .then(response=>{
         if(!response.ok) throw Error(name)
         return response.arrayBuffer()
