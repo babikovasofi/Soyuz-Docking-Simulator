@@ -69,10 +69,11 @@ export function instruments(){
     for(let i=0;i<5;i++){
       cells[i*2].closest('tr')!.classList.remove('correct')
       const aligned=Math.abs(offsets[i])<=limits[i]
-      const still=i<2?Math.abs(rates[i])<.0005:Math.abs(rates[i])<.05
+      const still=i<2?Math.abs(rates[i])<.0005:Math.abs(rates[i])<.005
       const fast=i<2?drift>.03:deg(w.length())>.5
       show(cells[i*2],number(offsets[i],i<2?2:1),aligned?'ok':near?'warn':'plain')
-      show(cells[i*2+1],number(rates[i],i<2?3:1),still?'ok':fast?(near?'danger':'warn'):'motion')
+      const digits=i<2?3:!still && Math.abs(rates[i])<.1?2:1
+      show(cells[i*2+1],number(rates[i],digits),still?'ok':fast?(near?'danger':'warn'):'motion')
     }
     if(outside || f.phase!=='approach' || tone==='danger' || tone==='warn' || el('approach').classList.contains('entering')) return
     for(const i of [2,3,4,0,1]){

@@ -65,7 +65,7 @@ export class RadioCalls {
       this.visible=true
       return report('visible',5)
     }
-    if(this.turning && f.angular.length()<.0005 && ready('steady',45)){
+    if(this.turning && f.angular.lengthSq()===0 && ready('steady',45)){
       this.turning=false
       return report('steady',5)
     }

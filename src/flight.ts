@@ -14,6 +14,10 @@ const reach=3
 const latchTime=3.5
 // Учебная оценка для разгона и торможения по каждой оси, не паспортное значение МС.
 const angularAcceleration=MathUtils.degToRad(1.2)
+// В учебной модели после основного торможения остаётся до 0,05°/с на срок до секунды.
+const residualLimit=MathUtils.degToRad(.05)
+const residualFraction=.05
+const maxCoastSeconds=1
 export class Flight {
   // position — положение условной осевой точки при соосном корабле.
   readonly tip=new Vector3()
@@ -97,12 +101,33 @@ export class Flight {
   private elapsed = 0
   private axis = new Vector3()
   private rotation = new Quaternion()
+  private residual = new Vector3()
+  private coastSteps = new Vector3()
 
   // Ориентир из SoyCOM для аналогового контура, не калибровка МС.
   private rate(input:number){
     const u=Math.abs(input)
     const degrees=u<.06 ? 0 : u<.7 ? .8*(u-.06)/.64 : .8+1.6*(u-.7)/.3
     return MathUtils.degToRad(Math.sign(input)*degrees)
+  }
+
+  private rotateAxis(key:'x'|'y'|'z',dt:number){
+    const command=this.rate(this.ruo[key])
+    const limit=angularAcceleration*dt
+    let target=command
+    if(command===0 && this.coastSteps[key]>0){
+      target=this.residual[key]
+      // Отсчёт свободного хода начинается после основного торможения.
+      if(this.angular[key]===target) this.coastSteps[key]--
+    }
+    const delta=target-this.angular[key]
+    this.angular[key]=Math.abs(delta)<=limit ? target : this.angular[key]+Math.sign(delta)*limit
+    if(command!==0){
+      // Новая команда сразу заменяет прежнюю. Берём фактическую скорость, а не ход ручки.
+      const rate=MathUtils.clamp(this.angular[key]*residualFraction,-residualLimit,residualLimit)
+      this.residual[key]=rate
+      this.coastSteps[key]=Math.round(maxCoastSeconds*Math.abs(rate)/residualLimit/dt)
+    }
   }
 
   advance(seconds:number){
@@ -115,11 +140,7 @@ export class Flight {
         this.pull(dt)
         continue
       }
-      for(const key of ['x','y','z'] as const){
-        const limit=angularAcceleration*dt
-        const delta=this.rate(this.ruo[key])-this.angular[key]
-        this.angular[key]+=MathUtils.clamp(delta,-limit,limit)
-      }
+      for(const key of ['x','y','z'] as const) this.rotateAxis(key,dt)
       const speed=this.angular.length()
       if(speed>0){
         this.axis.copy(this.angular).normalize()

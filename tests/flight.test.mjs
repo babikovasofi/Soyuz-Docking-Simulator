@@ -30,7 +30,7 @@ test('РУО: удержание, плавное торможение и ста�
     f.ruo[key]=0
     f.advance(.1)
     assert.ok(f.angular[key]>0)
-    f.advance(2)
+    f.advance(3)
     assert.equal(f.angular[key],0)
     const stop=f.attitude.clone()
     f.advance(5)
@@ -46,12 +46,36 @@ test('РУО: после полного хода игровой ручки ко�
     f.ruo[axis]=0
     f.advance(.8)
     assert.ok(f.angular[axis]*sign>0)
-    f.advance(.06)
+    f.advance(.2)
+    assert.ok(Math.abs(f.angular[axis]*sign*180/Math.PI-.05)<1e-8)
+    const coast=f.attitude.clone()
+    f.advance(.7)
+    assert.ok(Math.abs(coast.angleTo(f.attitude)*180/Math.PI-.035)<1e-6)
+    f.advance(.2)
     assert.equal(f.angular[axis],0)
     const degrees=release.angleTo(f.attitude)*180/Math.PI
-    assert.ok(degrees>.41 && degrees<.44)
+    assert.ok(degrees>.47 && degrees<.48)
     assert.equal(f.velocity.lengthSq(),0)
   }
+})
+test('РУО: короткое нажатие не вызывает долгого дрейфа, встречная команда прерывает свободный ход',()=>{
+  const f=new Flight()
+  f.ruo.x=.74
+  f.advance(.05)
+  f.ruo.x=0
+  f.advance(.13)
+  assert.equal(f.angular.x,0)
+  f.ruo.y=.74
+  f.advance(2)
+  f.ruo.y=.02
+  f.advance(1)
+  assert.ok(f.angular.y>0)
+  f.ruo.y=-.74
+  f.advance(.06)
+  assert.ok(f.angular.y<0)
+  f.ruo.y=0
+  f.advance(.1)
+  assert.equal(f.angular.lengthSq(),0)
 })
 test('После поворота тяга направлена вдоль носа, дрейф не поворачивается',()=>{
   const f=new Flight()
@@ -71,6 +95,9 @@ test('Частота кадров не меняет траекторию',()=>{
     f.ruo.x=.7
     f.ruo.z=.2
     for(let i=0;i<fps*10;i++) f.advance(1/fps)
+    f.ruo.setScalar(0)
+    for(let i=0;i<fps;i++) f.advance(1/fps)
+    assert.ok(f.angular.x>0 && f.angular.z===0)
     return f
   }
   const a=run(30),b=run(144)
@@ -134,7 +161,7 @@ test('Полный заход со 150 м с ручными коррекциям
     f.ruo[axis]=Math.sign(angle)*.7
     f.advance(Math.abs(angle)*180/Math.PI/.8)
     f.ruo[axis]=0
-    f.advance(.7)
+    f.advance(1.6)
     assert.equal(f.angular[axis],0)
   }
   for(const axis of ['x','y']){
