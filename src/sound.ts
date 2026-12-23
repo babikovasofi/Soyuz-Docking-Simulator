@@ -7,6 +7,7 @@ const calls=new RadioCalls()
 const clips=new Map<string,Promise<AudioBuffer>>()
 let context:AudioContext | undefined
 let flightBus:GainNode | undefined
+let ambience:GainNode | undefined
 let muted=false
 let scene:'home'|'intro'|'flight'|'end'='home'
 let phase:Flight['phase']='approach'
@@ -20,7 +21,7 @@ let firing=false
 function load(name:string){
   const audio=context!
   if(!clips.has(name)){
-    const request=fetch(`${import.meta.env.BASE_URL}audio/${name}.mp3?v=2`)
+    const request=fetch(`${import.meta.env.BASE_URL}audio/${name}.mp3?v=3`)
       .then(response=>{
         if(!response.ok) throw Error(name)
         return response.arrayBuffer()
@@ -38,7 +39,7 @@ function play(buffer:AudioBuffer,volume:number,repeat=false){
   gain.gain.value=volume
   source.buffer=buffer
   source.loop=repeat
-  source.connect(gain).connect(flightBus!)
+  source.connect(gain).connect(repeat ? ambience! : flightBus!)
   source.start()
   return {source,gain}
 }
@@ -53,6 +54,7 @@ function interrupt(){
     radio.onended=null
     radio.stop()
     radio=undefined
+    level(ambience,1,.18)
   }
 }
 
@@ -65,8 +67,11 @@ function say(name:string,reply?:string){
   void load(name).then(buffer=>{
     if(id!==generation || context!.currentTime-start>2) return
     radio=play(buffer,.76).source
+    // На время доклада приглушаем кабину и двигатели, но не сам голос.
+    level(ambience,.45,.025)
     radio.onended=()=>{
       radio=undefined
+      level(ambience,1,.18)
       if(reply) say(reply)
     }
   }).catch(()=>{})
@@ -121,6 +126,8 @@ function enable(){
     try { context=new AudioContext() } catch { return }
     flightBus=context.createGain()
     flightBus.connect(context.destination)
+    ambience=context.createGain()
+    ambience.connect(flightBus)
     context.onstatechange=updateSoundButton
   }
   pause()
